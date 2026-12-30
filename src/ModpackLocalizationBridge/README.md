@@ -13,3 +13,13 @@ dotnet run --project tests/ModpackLocalizationBridge.Checks -c Release -p:Vintag
 ```
 
 检查使用默认汉化包的客户端程序集，直接读取 `projects/assets/crawlanddive` 和 `projects/assets/progressivebleeding` 的译文，验证爬行警告、配置界面和服务器状态等文本。游戏及原模组 DLL 不纳入 Git。
+
+## Modular Beds 0.7.0
+
+默认汉化包的 [ModularBedsLocalization](../LanguagePackBootstrap/ModularBedsLocalization.cs) 仅在简体中文客户端翻译模组拼接的床名、组装提示、材质和床褥加成。木材、金属、鞍毯和毛皮沿用本体译名，枕头和床垫等沿用模组语言文件。适配只处理显示文本，不改动物品属性或存档。其他模组版本跳过适配。
+
+可用原模组和前置库 Attribute Rendering Library 的 DLL 检查床名、组装提示、寝具组合及英文回退。
+
+```powershell
+dotnet run --project tests/ModpackLocalizationBridge.Checks -c Release -p:VintageStoryDir="<游戏目录>" -- "<游戏目录>" "<仓库目录>" --modularbeds "<ModularBeds.dll 路径>" "<AttributeRenderingLibrary.dll 路径>"
+```

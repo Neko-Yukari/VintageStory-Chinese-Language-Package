@@ -12,28 +12,26 @@ string game = Path.GetFullPath(args[0]);
 string root = Path.GetFullPath(args[1]);
 AssemblyLoadContext.Default.Resolving += (_, name) =>
 {
-    foreach (var directory in new[] { game, Path.Combine(game, "Lib") })
+    foreach (var directory in new[] { game, Path.Combine(game, "Lib"), Path.Combine(game, "Mods") })
     {
         string file = Path.Combine(directory, name.Name + ".dll");
         if (File.Exists(file)) return AssemblyLoadContext.Default.LoadFromAssemblyPath(file);
     }
     return null;
 };
+if (args is [_, _, "--modularbeds", var beds, var arl])
+{
+    AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(arl));
+    var assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(beds));
+    var translations = ModularBedsChecks.Translations(root);
+    SetChinese(translations);
+    ModularBedsChecks.Run(assembly, translations.Keys);
+    return;
+}
 Run();
 
-void Run()
+static void SetChinese(Dictionary<string, string> zh)
 {
-    var catalog = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(root, "src/ModpackLocalizationBridge/catalog.json")))!;
-    var zh = new Dictionary<string, string>();
-    foreach (var mid in new[] { "crawlanddive", "progressivebleeding" })
-    {
-        var project = Path.Combine(root, "projects", "assets", mid);
-        var files = Directory.GetDirectories(project)
-            .Select(version => Path.Combine(version, mid, "lang", "zh-cn.json"))
-            .Where(File.Exists).ToArray();
-        if (files.Length != 1) throw new InvalidOperationException($"Expected one translation version for {mid}; found {files.Length}.");
-        foreach (var row in JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(files[0]))!) zh[mid + ":" + row.Key] = row.Value;
-    }
     var service = new TranslationService("zh-cn", null!);
     // Load the domain-qualified keys through the public API on both 1.22 and 1.23.
     var assets = Directory.CreateTempSubdirectory();
@@ -49,6 +47,22 @@ void Run()
     }
     Lang.AvailableLanguages["zh-cn"] = service;
     Lang.ChangeLanguage("zh-cn");
+}
+
+void Run()
+{
+    var catalog = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(root, "src/ModpackLocalizationBridge/catalog.json")))!;
+    var zh = new Dictionary<string, string>();
+    foreach (var mid in new[] { "crawlanddive", "progressivebleeding" })
+    {
+        var project = Path.Combine(root, "projects", "assets", mid);
+        var files = Directory.GetDirectories(project)
+            .Select(version => Path.Combine(version, mid, "lang", "zh-cn.json"))
+            .Where(File.Exists).ToArray();
+        if (files.Length != 1) throw new InvalidOperationException($"Expected one translation version for {mid}; found {files.Length}.");
+        foreach (var row in JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(files[0]))!) zh[mid + ":" + row.Key] = row.Value;
+    }
+    SetChinese(zh);
     foreach (var (source, key) in catalog) Check(LocalizationBridge.Translate(source) == zh[key], "Catalog lookup: " + source);
     Check(LocalizationBridge.Translate("progressivebleeding:active") == "progressivebleeding:active", "Internal attribute unchanged");
     Check(LocalizationBridge.Translate("spear") == "spear", "Internal weapon identifier unchanged");

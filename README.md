@@ -28,7 +28,7 @@
 3. 启动游戏后，语言包会以 `vscnlangpack` 这个模组 ID 被识别，并覆盖你已安装且受支持模组的对应简体中文语言文件。
 4. 客户端会从 GitHub Releases 补装缺少的配套模组，看到安装提示后重启游戏。
 
-汉化包内置 [Crawl&Dive 0.2.5 和 Progressive Bleeding 1.7.1 的客户端适配](src/ModpackLocalizationBridge/README.md)，可翻译匍匐与飞扑警告、快捷键名称和出血模组的设置界面。无需另装独立适配补丁或修改服务器。
+汉化包内置 [Crawl&Dive 0.2.5、Progressive Bleeding 1.7.1 和 Modular Beds 0.7.0 的客户端适配](src/ModpackLocalizationBridge/README.md)，可翻译匍匐与飞扑警告、快捷键名称、出血模组的设置界面，以及随材质和寝具变化的床名与提示。无需另装独立适配补丁或修改服务器。
 
 ## 自动更新模组
 
