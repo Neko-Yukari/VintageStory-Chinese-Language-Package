@@ -107,5 +107,13 @@
     "Mechanics.Speed": "Speed: {0:G4}",
     "Mechanics.TotalAvailableTorque": "Available Torque: {0:G4}",
     "Mechanics.NetworkTorque": "Total Torque: {0:G4}",
-    "Mechanics.NetworkResistance": "Resistance: {0:G4}"
+    "Mechanics.NetworkResistance": "Resistance: {0:G4}",
+    "game:{0} days, {1} hours, {2} minutes": "{0} days, {1} hours, {2} minutes",
+    "game:{0} days, {1} hours": "{0} days, {1} hours",
+    "game:{0} hours, {1} minutes, {2} seconds": "{0} hours, {1} minutes, {2} seconds",
+    "game:{0} minutes": "{0} minutes",
+    "game:Not burning": "Not burning",
+    "game:Carburization process complete. Break to retrieve blister steel.": "Carburization process complete. Break to retrieve blister steel.",
+    "game:Obtained by killing & harvesting": "Obtained by killing & harvesting",
+    "game:Eaten by": "Eaten by"
 }

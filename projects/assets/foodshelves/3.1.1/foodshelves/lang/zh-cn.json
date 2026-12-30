@@ -155,5 +155,8 @@
   "segmentnum-coolingcabinet-5": "右中",
   "segmentnum-coolingcabinet-6": "左上",
   "segmentnum-coolingcabinet-7": "中上",
-  "segmentnum-coolingcabinet-8": "右上"
+  "segmentnum-coolingcabinet-8": "右上",
+  "Rotten Food: {0}": "腐烂食物：{0}",
+  "game:Curing": "熟成中",
+  "game:Drying": "晾干中"
 }

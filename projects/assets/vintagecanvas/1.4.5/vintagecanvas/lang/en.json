@@ -133,5 +133,19 @@
   "vintagecanvas:settings-text": "By default, paint slowly gets consumed as you use brushes, palettes, and jars. If you just want to paint without interruption, you can toggle this setting off in the mod config (PaintDepletion: false). Alternatively, you can increase the amount of painting you can do with a given amount of paint.",
   "worldconfig-category-vintagecanvas": "Vintage Canvas",
   "worldattribute-artistClassEnabled": "Artist class enabled",
-  "worldattribute-artistClassEnabled-desc": "Enables the artist class"
+  "worldattribute-artistClassEnabled-desc": "Enables the artist class",
+  "game:Paintable surface": "Paintable surface",
+  "game:No canvas": "No canvas",
+  "game:Name canvas": "Name canvas",
+  "game:Canvas": "Canvas",
+  "game:Sign": "Sign",
+  "game:Slot 1": "Slot 1",
+  "game:Slot 2": "Slot 2",
+  "game:Slot 3": "Slot 3",
+  "game:Slot 4": "Slot 4",
+  "game:Slot 5": "Slot 5",
+  "game:Slot 6": "Slot 6",
+  "game:Slot 7": "Slot 7",
+  "game:Slot 8": "Slot 8",
+  "game:Slot 9": "Slot 9"
 }

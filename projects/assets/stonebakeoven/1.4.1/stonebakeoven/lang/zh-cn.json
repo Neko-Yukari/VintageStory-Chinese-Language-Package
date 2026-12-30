@@ -606,5 +606,9 @@
   "block-ovencookingtopcobble-serpentinite": "圆石烤炉烹饪空间（蛇纹岩）",
   "block-ovencookingtopcobble-syenite": "圆石烤炉烹饪空间（正长岩）",
   "block-ovencookingtopcobble-tufa": "圆石烤炉烹饪空间（石灰华）",
-  "block-ovencookingtopcobble-wacke": "圆石烤炉烹饪空间（杂砂岩）"
+  "block-ovencookingtopcobble-wacke": "圆石烤炉烹饪空间（杂砂岩）",
+  "Fuel: {0}x {1}": "燃料：{0} × {1}",
+  "game:Cooking Oven": "烹饪炉",
+  "game:Contains cooked meal": "锅里的饭菜已煮好",
+  "Cooking: {0}%": "烹饪进度：{0}%"
 }

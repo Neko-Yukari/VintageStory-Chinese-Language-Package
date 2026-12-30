@@ -606,5 +606,9 @@
   "block-ovencookingtopcobble-serpentinite": "Cobble stone oven cooking space (Serpentinite)",
   "block-ovencookingtopcobble-syenite": "Cobble stone oven cooking space (Syenite)",
   "block-ovencookingtopcobble-tufa": "Cobble stone oven cooking space (Tufa)",
-  "block-ovencookingtopcobble-wacke": "Cobble stone oven cooking space (Wacke)"
+  "block-ovencookingtopcobble-wacke": "Cobble stone oven cooking space (Wacke)",
+  "Fuel: {0}x {1}": "Fuel: {0}x {1}",
+  "game:Cooking Oven": "Cooking Oven",
+  "game:Contains cooked meal": "Contains cooked meal",
+  "Cooking: {0}%": "Cooking: {0}%"
 }

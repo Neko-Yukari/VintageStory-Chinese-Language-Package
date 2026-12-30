@@ -36,6 +36,12 @@
   "naturalfertilizer:incontainer-itemdesc-manureslurryportion": "一份粪浆，由新鲜粪肥与水混合制成。可在大桶中与草混合，制成混合粪浆。",
   "naturalfertilizer:incontainer-item-manuremixportion": "混合粪浆",
   "naturalfertilizer:incontainer-itemdesc-manuremixportion": "一份混合粪浆，由粪浆与草混合制成。可在大桶中发酵制成中效肥料。",
-  "game:blockhelp-manurepile-add": "添加草",
-  "game:blockhelp-manurepile-addall": "添加一叠草"
+  "game:blockhelp-manurepile-add": "添加干草",
+  "game:blockhelp-manurepile-addall": "添加一整组干草",
+  "game:Manure Pile": "粪肥堆",
+  "game:Fermenting Manure Pile": "发酵中的粪肥堆",
+  "game:Add grass to start fermenting": "加入干草即可开始发酵",
+  "Grass added: {0}/{1}": "已加入干草：{0}/{1}",
+  "game:Only grass can be added to the manure.": "粪肥堆里只能添加干草。",
+  "Fermenting: {0} hours remaining": "发酵中，还需 {0} 小时"
 }

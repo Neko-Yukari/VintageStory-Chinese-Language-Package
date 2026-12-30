@@ -133,5 +133,19 @@
   "vintagecanvas:settings-text": "默认情况下，使用画笔、调色板和颜料罐会缓慢消耗颜料。若想不受颜料用量限制地作画，可在模组配置中关闭此设置（PaintDepletion: false）。也可调整设置，让同样数量的颜料能画得更多。",
   "worldconfig-category-vintagecanvas": "绘画画布",
   "worldattribute-artistClassEnabled": "启用艺术家职业",
-  "worldattribute-artistClassEnabled-desc": "启用艺术家职业。"
+  "worldattribute-artistClassEnabled-desc": "启用艺术家职业。",
+  "game:Paintable surface": "可绘画表面",
+  "game:No canvas": "没有画布",
+  "game:Name canvas": "为画作命名",
+  "game:Canvas": "画布",
+  "game:Sign": "署名",
+  "game:Slot 1": "槽位 1",
+  "game:Slot 2": "槽位 2",
+  "game:Slot 3": "槽位 3",
+  "game:Slot 4": "槽位 4",
+  "game:Slot 5": "槽位 5",
+  "game:Slot 6": "槽位 6",
+  "game:Slot 7": "槽位 7",
+  "game:Slot 8": "槽位 8",
+  "game:Slot 9": "槽位 9"
 }

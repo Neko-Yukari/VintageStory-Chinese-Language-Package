@@ -155,5 +155,8 @@
   "segmentnum-coolingcabinet-5": "Middle right",
   "segmentnum-coolingcabinet-6": "Top left",
   "segmentnum-coolingcabinet-7": "Top center",
-  "segmentnum-coolingcabinet-8": "Top right"
+  "segmentnum-coolingcabinet-8": "Top right",
+  "Rotten Food: {0}": "Rotten Food: {0}",
+  "game:Curing": "Curing",
+  "game:Drying": "Drying"
 }

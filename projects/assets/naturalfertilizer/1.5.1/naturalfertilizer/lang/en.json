@@ -37,5 +37,11 @@
   "naturalfertilizer:incontainer-item-manuremixportion": "Mixed manure slurry",
   "naturalfertilizer:incontainer-itemdesc-manuremixportion": "A portion of mixed manure slurry, made by mixing manure slurry with grass. Can be fermented in a barrel to create Medium fertilizer.",
   "game:blockhelp-manurepile-add": "Add grass",
-  "game:blockhelp-manurepile-addall": "Add stack of grass"
+  "game:blockhelp-manurepile-addall": "Add stack of grass",
+  "game:Manure Pile": "Manure Pile",
+  "game:Fermenting Manure Pile": "Fermenting Manure Pile",
+  "game:Add grass to start fermenting": "Add grass to start fermenting",
+  "Grass added: {0}/{1}": "Grass added: {0}/{1}",
+  "game:Only grass can be added to the manure.": "Only grass can be added to the manure.",
+  "Fermenting: {0} hours remaining": "Fermenting: {0} hours remaining"
 }
