@@ -19,6 +19,14 @@ AssemblyLoadContext.Default.Resolving += (_, name) =>
     }
     return null;
 };
+if (args is [_, _, "--vintagefireworks", var fireworks])
+{
+    var file = Path.Combine(root, "projects/assets/vintagefireworks/0.26.3/vintagefireworks/lang/zh-cn.json");
+    var entries = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(file))!;
+    SetChinese(entries.ToDictionary(p => p.Key.Contains(':') ? p.Key : "vintagefireworks:" + p.Key, p => p.Value));
+    VintageFireworksChecks.Run(AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(fireworks)));
+    return;
+}
 if (args is [_, _, "--astraterra", var astronomy])
 {
     var file = Path.Combine(root, "projects/assets/astraterra/0.16.1/astraterra/lang/zh-cn.json");

@@ -1,0 +1,188 @@
+{
+  "Colorants": {
+    "Cinnabar": "朱砂",
+    "Lime (calcium)": "石灰（钙）",
+    "Salt (sodium)": "盐（钠）",
+    "Borax / malachite": "硼砂或孔雀石",
+    "Copper": "铜",
+    "Sylvite (potassium) or red + blue": "钾盐（钾），或红色 + 蓝色",
+    "Rhodochrosite or red + white": "菱锰矿，或红色 + 白色",
+    "Lapis lazuli or blue + green": "青金石，或蓝色 + 绿色",
+    "Zinc": "锌",
+    "Titanium (ilmenite)": "钛（钛铁矿）",
+    "Iron": "铁",
+    "Yellow + green": "黄色 + 绿色",
+    "Blue + white": "蓝色 + 白色",
+    "Red + purple": "红色 + 紫色",
+    "Orange + gold": "橙色 + 金色",
+    "Red + green + blue": "红色 + 绿色 + 蓝色"
+  },
+  "Help": {
+    "Firework effects: high (all effects), medium or low": "烟花特效品质：high（全部特效）、medium（中）或 low（低）。",
+    "Stars of bursts in the air bounce off the terrain: on or off": "空中烟花的亮珠接触地面时是否弹起：on（开）或 off（关）。",
+    "Firework sounds: thunder (default: physical + the game's rolling thunder on the big shells), physical (simulated shock wave and propagation), vanilla (layered vanilla thunder and explosions) or generated (synthesized)": "烟花音效：thunder（默认，物理模拟加大口径礼花的滚滚雷声）、physical（模拟冲击波和声音传播）、vanilla（叠加原版雷声与爆炸声）或 generated（合成音效）。",
+    "Pyro-Orchestrion clock start: /fwshow (server time, armed machines), /fwshow at 00:00 [radius], /fwshow cancel [radius], /fwshow zone [Europe/Berlin]": "烟花编排机定时开场：/fwshow 查看服务器时间和已定时的机器，/fwshow at 00:00 [radius] 统一定时，/fwshow cancel [radius] 取消定时，/fwshow zone [Europe/Berlin] 查看或设置时区。",
+    "Arms every Pyro-Orchestrion within the radius (default 64 blocks) for this time of day (HH:MM or HH:MM:SS) or +N (in N minutes). Each machine keeps its own offset.": "为范围内所有烟花编排机统一定时（默认半径 64 格）。时间格式为 HH:MM 或 HH:MM:SS，也可用 +N 表示 N 分钟后开场。各台机器保留各自的时间偏移。",
+    "Disarms every Pyro-Orchestrion within the radius (default 64 blocks)": "取消范围内所有烟花编排机的定时（默认半径 64 格）。",
+    "Time zone of the show clock, e.g. Europe/Berlin; 'server' = the server's own": "烟花秀时钟所用的时区，例如 Europe/Berlin。输入 'server' 使用服务器本地时区。",
+    "Distance in blocks up to which players see and hear fireworks (128 - 4000, default 1000)": "玩家能看到烟花并听到响声的最远距离（128–4000 格，默认 1000 格）。"
+  },
+  "Messages": {
+    "fwrange-current": [
+      "Fireworks are seen and heard up to {0} blocks away. Change: /fwrange <blocks> (128–4000)",
+      "Feuerwerk ist bis {0} Blöcke weit zu sehen und zu hören. Ändern: /fwrange <Blöcke> (128–4000)"
+    ],
+    "fwshow-armed": [
+      "{0} Pyro-Orchestrion(s) armed for {1} (in {2}). Each machine keeps its offset.",
+      "{0} Pyro-Orchestrion(s) scharf für {1} (noch {2}). Jede Maschine behält ihren Versatz."
+    ],
+    "fwshow-badzone": [
+      "Unknown time zone: {0} (e.g. Europe/Berlin, or server)",
+      "Unbekannte Zeitzone: {0} (z. B. Europe/Berlin, oder server)"
+    ],
+    "fwshow-cancelled": [
+      "{0} Pyro-Orchestrion(s) disarmed.",
+      "{0} Pyro-Orchestrion(s) entschärft."
+    ],
+    "fwshow-clock": [
+      "Show clock: {0}",
+      "Show-Uhr: {0}"
+    ],
+    "fwshow-entry": [
+      "Pyro-Orchestrion {0} blocks away: starts {1} (in {2}, offset {3})",
+      "Pyro-Orchestrion {0} Blöcke entfernt: Start {1} (noch {2}, Versatz {3})"
+    ],
+    "fwshow-noarmed": [
+      "No Pyro-Orchestrion nearby is armed. All within a radius at once: /fwshow at 00:00 [radius]",
+      "Kein Pyro-Orchestrion in der Nähe ist scharf. Alle im Umkreis gleichzeitig: /fwshow at 00:00 [Radius]"
+    ],
+    "fwshow-none": [
+      "No Pyro-Orchestrion within {0} blocks.",
+      "Kein Pyro-Orchestrion im Umkreis von {0} Blöcken."
+    ],
+    "fwshow-problem": [
+      "Pyro-Orchestrion {0} blocks away: {1}",
+      "Pyro-Orchestrion {0} Blöcke entfernt: {1}"
+    ],
+    "fwshow-zone-fallback": [
+      "{0} – this server does not know the configured zone {1}, please check /fwshow zone",
+      "{0} – die eingestellte Zone {1} kennt dieser Server nicht, bitte /fwshow zone prüfen"
+    ],
+    "igniter-delay": [
+      "Delay: {0} s",
+      "Verzögerung: {0} s"
+    ],
+    "show-arm-past": [
+      "Pyro-Orchestrion: with this offset the start would lie in the past.",
+      "Pyro-Orchestrion: Mit diesem Versatz läge der Start in der Vergangenheit."
+    ],
+    "show-arm-running": [
+      "Pyro-Orchestrion: the show is already running.",
+      "Pyro-Orchestrion: Die Show läuft schon."
+    ],
+    "show-arm-warning": [
+      "Pyro-Orchestrion: starting in one minute, but: {0}",
+      "Pyro-Orchestrion: Start in einer Minute, aber: {0}"
+    ],
+    "show-armed-msg": [
+      "Pyro-Orchestrion armed: starts at {0} server time (in {1}). Countdown for everyone nearby from 10 seconds before.",
+      "Pyro-Orchestrion scharf: Start um {0} Serverzeit (noch {1}). Countdown für alle in der Nähe ab 10 Sekunden vorher."
+    ],
+    "show-badtime": [
+      "Enter the time as HH:MM (e.g. 00:00 or 23:59:30) or +minutes (e.g. +2).",
+      "Uhrzeit als HH:MM eingeben (z. B. 00:00 oder 23:59:30) oder +Minuten (z. B. +2)."
+    ],
+    "show-cue": [
+      "Sound test #{0}: {1}",
+      "Klangtest #{0}: {1}"
+    ],
+    "show-custom-none": [
+      "Pyro-Orchestrion: your own program is still empty – add shots under \"Edit program\" first.",
+      "Pyro-Orchestrion: Das eigene Programm ist noch leer – erst unter „Programm bearbeiten“ Schüsse anlegen."
+    ],
+    "show-empty": [
+      "Pyro-Orchestrion: magazine empty.",
+      "Pyro-Orchestrion: Magazin leer."
+    ],
+    "show-label-cake": [
+      "Cake fan",
+      "Batterie-Fächer"
+    ],
+    "show-label-comet": [
+      "Comet (roman candle)",
+      "Komet (Römisches Licht)"
+    ],
+    "show-label-crackle": [
+      "Crackle",
+      "Knistern"
+    ],
+    "show-label-crossette": [
+      "Crossette",
+      "Zerleger"
+    ],
+    "show-label-cylinder": [
+      "Cylinder shell (3 breaks)",
+      "Zylinderbombe (3 Schläge)"
+    ],
+    "show-label-glitter": [
+      "Glitter / kamuro",
+      "Glitzer / Kamuro"
+    ],
+    "show-label-rocket-1": [
+      "Small rocket",
+      "Kleine Rakete"
+    ],
+    "show-label-rocket-2": [
+      "Medium rocket",
+      "Mittlere Rakete"
+    ],
+    "show-label-rocket-3": [
+      "Large rocket",
+      "Große Rakete"
+    ],
+    "show-label-salute": [
+      "Salute",
+      "Salut (Knall)"
+    ],
+    "show-label-shell-100": [
+      "Spherical shell 4 inch (100 mm)",
+      "Kugelbombe 4 Zoll (100 mm)"
+    ],
+    "show-label-shell-125": [
+      "Spherical shell 5 inch (125 mm)",
+      "Kugelbombe 5 Zoll (125 mm)"
+    ],
+    "show-label-shell-150": [
+      "Spherical shell 6 inch (150 mm)",
+      "Kugelbombe 6 Zoll (150 mm)"
+    ],
+    "show-label-shell-200": [
+      "Spherical shell 8 inch (200 mm)",
+      "Kugelbombe 8 Zoll (200 mm)"
+    ],
+    "show-label-shell-250": [
+      "Spherical shell 10 inch (250 mm)",
+      "Kugelbombe 10 Zoll (250 mm)"
+    ],
+    "show-label-shell-300": [
+      "Spherical shell 12 inch (300 mm)",
+      "Kugelbombe 12 Zoll (300 mm)"
+    ],
+    "show-label-shell-75": [
+      "Spherical shell 3 inch (75 mm)",
+      "Kugelbombe 3 Zoll (75 mm)"
+    ],
+    "show-label-whistle": [
+      "Whistle",
+      "Pfeifen"
+    ],
+    "show-label-willow": [
+      "Willow",
+      "Trauerweide"
+    ],
+    "show-missed": [
+      "Pyro-Orchestrion: missed the start at {0} (the area was not loaded).",
+      "Pyro-Orchestrion: Startzeit {0} verpasst (die Gegend war nicht geladen)."
+    ]
+  }
+}

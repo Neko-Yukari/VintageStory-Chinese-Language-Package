@@ -11,6 +11,8 @@
     <Reference Include="0Harmony" HintPath="$(VintageStoryDir)/Lib/0Harmony.dll" Private="false" />
     <EmbeddedResource Include="../../projects/assets/astraterra/0.16.1/astraterra/runtime-zh-cn.json"
                       LogicalName="astraterra.runtime.json" WithCulture="false" />
+    <EmbeddedResource Include="../../projects/assets/vintagefireworks/0.26.3/vintagefireworks/runtime-zh-cn.json"
+                      LogicalName="vintagefireworks.runtime.json" WithCulture="false" />
     <EmbeddedResource Include="../../projects/assets/sheydermod/2.1.1/sheydermod/lang/en.json"
                       LogicalName="sheydermod.en.json" WithCulture="false" />
     <Compile Include="../ModpackLocalizationBridge/LocalizationBridge.cs" />

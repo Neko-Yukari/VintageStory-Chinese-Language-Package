@@ -33,3 +33,13 @@ dotnet run --project tests/ModpackLocalizationBridge.Checks -c Release -p:Vintag
 ```powershell
 dotnet run --project tests/ModpackLocalizationBridge.Checks -c Release -p:VintageStoryDir="<游戏目录>" -- "<游戏目录>" "<仓库目录>" --astraterra "<AstraTerra.dll 路径>"
 ```
+
+## Vintage Fireworks 0.26.3
+
+物品、方块、烟花工作台、节目编辑器和三篇手册使用模组语言键。创造栏分类使用游戏域的 `game:tabname-vintagefireworks`。[VintageFireworksLocalization](../LanguagePackBootstrap/VintageFireworksLocalization.cs) 在客户端翻译发色材料、口径、时间单位和命令帮助，并将服务器发来的英文或德文烟花秀消息按原语言键显示为中文。
+
+原模组的节目编辑器调用游戏 1.22 中返回 void 的 SetValue 接口。在 1.23.0-pre.5 上，该接口返回布尔值，适配会跳过编辑器 UpdateTexts 方法中的秒数单位。可用游戏 1.22.8 和原模组 DLL 运行检查。
+
+```powershell
+dotnet run --project tests/ModpackLocalizationBridge.Checks -c Release -p:VintageStoryDir="<游戏目录>" -- "<游戏目录>" "<仓库目录>" --vintagefireworks "<vintagefireworks.dll 路径>"
+```
