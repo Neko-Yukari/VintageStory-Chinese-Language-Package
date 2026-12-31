@@ -1,0 +1,1412 @@
+{
+  "attributerenderinglibrary": {
+    "Version": "3.2.0",
+    "Keys": {
+      "Protection from rain: {0}%": "防雨效果：{0}%"
+    }
+  },
+  "betterhandbook": {
+    "Version": "1.0.9",
+    "Methods": {
+      "RecipeExplorer.AutoCraftSystem": [
+        "AddAutoFillFooterButton",
+        "AddUsesFooterButton",
+        "OnAutoCraftClicked",
+        "FinishPacedAutoFill",
+        "FailPacedAutoFill"
+      ],
+      "RecipeExplorer.RecipeExplorerMod": [
+        "RegisterHotkeys"
+      ]
+    },
+    "Text": {
+      "Show recipes that use this item": "查看用到此物品的配方",
+      "Auto-Fill": "自动填充",
+      "Uses": "用途",
+      "No recipes found": "未找到配方",
+      "Auto-Fill is already moving items": "正在自动填充物品",
+      "Please open your inventory or a crafting table first": "请先打开物品栏或工作台",
+      "Crafting grid filled!": "已填好合成栏！",
+      "Crafting grid filled (max)!": "已按最大数量填好合成栏！",
+      "Missing ingredients or crafting grid is too small": "材料不足或合成栏太小",
+      "Missing ingredients or no inventory space": "材料不足或物品栏空间不足"
+    }
+  },
+  "bricklayers": {
+    "Version": "3.3.4",
+    "Keys": {
+      "bricklayers:block-storagevesselcolored-raw-fire": "未烧制的储物缸（耐火黏土）",
+      "bricklayers:block-storagevesselcolored-raw-malachite": "未烧制的储物缸（孔雀石色）",
+      "bricklayers:block-storagevesselcolored-raw-red": "未烧制的储物缸（红色黏土）"
+    }
+  },
+  "carried": {
+    "Version": "2.4.0",
+    "Methods": {
+      "Carried.GuiDialogCarryPose": [
+        ".ctor",
+        "Compose"
+      ],
+      "Carried.CarryPoseEditor": [
+        "Toggle",
+        "SetOffset",
+        "EditingLabel",
+        "Save",
+        "ResetPart",
+        "Delete",
+        "SetPreviewSize",
+        "SetHideNameTags",
+        "RequestType",
+        "JumpToProfile",
+        "JumpStop",
+        "UpdateStatus"
+      ],
+      "Carried.CarriedModSystem": [
+        "StoreSizeProfiles",
+        "SaveProfile",
+        "ListProfiles",
+        "DeleteProfile"
+      ],
+      "Carried.CarryTypeSystem": [
+        "Save"
+      ]
+    },
+    "Text": {
+      "Hover a body part and click to select it. R rotate, G move, Space treadmill, Ctrl+Z undo, hold MMB to orbit, Left/Right jump between saved stops. Save writes the carry type's own asset file, base values and all stops; closing reverts unsaved edits.": "将鼠标移到身体部位上并点击选中。按 R 旋转，G 移动，空格切换原地行走，Ctrl+Z 撤销。按住鼠标中键环绕查看，按左右方向键切换已保存的关键帧。保存时会将基础数值和所有关键帧写入该背抱类型的资源文件。关闭时会撤销未保存的修改。",
+      "Carry pose editor": "背抱姿势编辑器",
+      "Type": "类型",
+      "Reset part": "重置部位",
+      "Delete stop": "删除关键帧",
+      "Save": "保存",
+      "Size ratio": "尺寸比例",
+      "Base size": "基础尺寸",
+      "Treadmill": "原地行走",
+      "Hide names": "隐藏名称",
+      "Pose editor closed": "已关闭姿势编辑器",
+      "Pose editor closed; unsaved edits reverted": "已关闭姿势编辑器，未保存的修改已撤销。",
+      "The pose editor requires creative mode and the gamemode privilege": "使用姿势编辑器需要进入创造模式并拥有切换游戏模式的权限。",
+      "No active carry found nearby": "附近没有正在背抱的玩家",
+      "Pose editor open: click a body part, then drag the gizmo axes; R rotates, G moves": "已打开姿势编辑器。点击身体部位后拖动坐标轴，按 R 旋转，按 G 移动。",
+      ", unsaved": "，尚未保存",
+      "Editing: stop ": "编辑关键帧：",
+      "Editing: new stop ": "编辑新关键帧：",
+      "no active carry type to save": "当前没有可保存的背抱方式",
+      "click a body part first": "请先点击一个身体部位",
+      " has no stored pose at this stop": " 在此关键帧中没有保存的姿势",
+      "reset ": "已重置 ",
+      "no active carry type to delete a stop from": "请先选择背抱方式，再删除关键帧。",
+      "Could not hold the size ratio at that preview size": "使用该预览尺寸时无法维持体型比例",
+      "Preview size ": "预览尺寸：",
+      "name tags shown": "已显示名称",
+      "name tags hidden": "已隐藏名称",
+      "Switching carry type to ": "切换背抱方式：",
+      "Could not adjust the test size to reach that size ratio": "无法将测试体型调整到该比例",
+      "Previewing size ratio ": "预览体型比例：",
+      "; edits now target this stop": "。现在可编辑此关键帧。",
+      "No stop ": "找不到体型比例",
+      "below": "小于",
+      "above": "大于",
+      " the current size ratio ": "当前值的关键帧，当前比例为 ",
+      "Could not adjust the test size to reach that stop": "无法将测试体型调整到该关键帧的比例",
+      "Previewing stop ": "预览关键帧：",
+      "); edits now target this stop": ")，现在可编辑此关键帧。",
+      "click a body part to select it": "点击选中身体部位",
+      " unsaved (Ctrl+Z to undo)": " 处修改未保存（Ctrl+Z 撤销）",
+      " | hover: ": " | 指向：",
+      "rotate (R)": "旋转（R）",
+      "move (G)": "移动（G）",
+      "Carry type assets are unavailable": "无法读取背抱方式的资源文件",
+      "Unknown carry type '": "未知的背抱方式 '",
+      "No size profiles saved": "尚未保存任何体型预设",
+      "No ": "找不到关键帧：",
+      " stop at size ratio ": "，体型比例为 ",
+      "Deleted stop ": "已删除关键帧 ",
+      "Carry type '": "背抱方式 '",
+      "' is built in and cannot be tuned": "' 为内置方式，无法调整",
+      "Cannot resolve the ModData folder to save carry type overrides to": "找不到保存背抱设置的 ModData 文件夹",
+      "Failed to write carry type overrides: ": "无法写入背抱设置：",
+      "Saved ": "已保存 ",
+      " to ModData/": " 至 ModData/"
+    },
+    "Display": {
+      "Seat forward": "座位前后",
+      "Seat up": "座位高度",
+      "Seat right": "座位左右",
+      "Anchor forward": "支点前后",
+      "Anchor up": "支点高度",
+      "Anchor right": "支点左右",
+      "carrier": "背抱者",
+      "carried": "被背抱者"
+    }
+  },
+  "carryon": {
+    "Version": "2.0.0",
+    "Methods": {
+      "CarryOn.Client.Handlers.PackAdjustment.PackAdjustmentHandler": [
+        "RegisterKeybinds"
+      ]
+    },
+    "Text": {
+      "Pack Adjust: Translation Mode": "背负调整：平移模式",
+      "Pack Adjust: Rotation Mode": "背负调整：旋转模式",
+      "Pack Adjust: Scale Mode": "背负调整：缩放模式",
+      "Pack Adjust: Origin Mode": "背负调整：原点模式",
+      "Pack Adjust: Y Axis Plus": "背负调整：Y轴增加",
+      "Pack Adjust: Y Axis Minus": "背负调整：Y轴减少",
+      "Pack Adjust: X Axis Plus": "背负调整：X轴增加",
+      "Pack Adjust: X Axis Minus": "背负调整：X轴减少",
+      "Pack Adjust: Z Axis Plus": "背负调整：Z轴增加",
+      "Pack Adjust: Z Axis Minus": "背负调整：Z轴减少",
+      "Pack Adjust: Increase Amount": "背负调整：增大步长",
+      "Pack Adjust: Decrease Amount": "背负调整：减小步长",
+      "Pack Adjust: Next Transform": "背负调整：下一项变换",
+      "Pack Adjust: Previous Transform": "背负调整：上一项变换",
+      "Pack Adjust: Log Values": "背负调整：记录数值",
+      "Pack Adjust: Add Transform": "背负调整：添加变换",
+      "Pack Adjust: Remove Transform": "背负调整：移除变换",
+      "Pack Adjust: Toggle Transform": "背负调整：启用或停用变换",
+      "Pack Adjust: Toggle Backpack/Hands": "背负调整：切换背负或手持",
+      "Pack Adjust: Toggle Transform Scope": "背负调整：切换变换范围"
+    }
+  },
+  "catchlivestock": {
+    "Version": "0.2.4",
+    "Methods": {
+      "CatchLivestock.InputHandler": [
+        ".ctor"
+      ]
+    },
+    "Text": {
+      "Catch Animal": "抓捕动物"
+    }
+  },
+  "chiseltools": {
+    "Version": "1.17.9",
+    "Keys": {
+      "chiseltools:filesaved": "已保存文件",
+      "game:No shapes found - GUIShapeBrowser (setup inventory)": "形状浏览器未找到可用的形状。",
+      "game:Portfolio": "作品集",
+      "game:Add Voxels": "添加体素",
+      "game:Remove Voxels": "移除体素",
+      "game:Perform Action": "执行操作",
+      "game:Open Menu": "打开菜单",
+      "game:Normal Mode": "普通模式",
+      "chiseltools:block-cttiles-check": "方格地砖",
+      "chiseltools:block-cttiles-check4": "细方格地砖",
+      "chiseltools:block-cttiles-checknest": "嵌套方格地砖",
+      "chiseltools:block-cttiles-oct": "八角地砖"
+    },
+    "Methods": {
+      "chisel.src.BELockedMicroblock": [
+        "GetBlockInfo"
+      ],
+      "chiseltools.src.BEBChiseledCover": [
+        "GetBlockInfo"
+      ]
+    },
+    "Text": {
+      "LOCKED BY ": "锁定人：",
+      "<font color=#ffff00>Shape Locked in Place!</font> (Ctrl click with wrench to unlock)": "<font color=#ffff00>形状已锁定！</font>（手持扳手，按住 Ctrl 点击解锁）"
+    }
+  },
+  "collisionflowfields": {
+    "Version": "1.2.1",
+    "Keys": {
+      "collisionflowfields:block-flowfield_sample_statue": "碰撞流场示例雕像",
+      "collisionflowfields:item-flowfieldauthoringwand": "碰撞流场编辑杖",
+      "collisionflowfields:block-flowfieldauthor-1": "碰撞流场编辑方块（1）",
+      "collisionflowfields:block-flowfieldauthor-2": "碰撞流场编辑方块（2）",
+      "collisionflowfields:block-flowfieldauthor-3": "碰撞流场编辑方块（3）",
+      "collisionflowfields:block-flowfieldauthor-4": "碰撞流场编辑方块（4）",
+      "collisionflowfields:block-flowfieldauthor-5": "碰撞流场编辑方块（5）",
+      "collisionflowfields:block-flowfieldauthor-6": "碰撞流场编辑方块（6）",
+      "collisionflowfields:block-flowfieldauthor-7": "碰撞流场编辑方块（7）",
+      "collisionflowfields:block-flowfieldauthor-8": "碰撞流场编辑方块（8）"
+    },
+    "Settings": {
+      "Place on Slabs: Collision Flow Field Alignment Issues": "Place on Slabs 的碰撞流场错位问题",
+      "Place on Slabs can offset collision flow field source blocks and their generated collider blocks independently, causing collision geometry to no longer match the owning block. Install the compatibility mod to keep collision flow fields aligned to their normal full-block positions.": "Place on Slabs 可能会分别移动碰撞流场的源方块和生成的碰撞方块，使碰撞体与所属方块错位。安装兼容模组可让碰撞流场与方块的原始整格位置对齐。"
+    },
+    "Methods": {
+      "CollisionFlowFields.ItemFlowFieldAuthoringWand": [
+        "OnHeldAttackStart",
+        "OnHeldInteractStart"
+      ]
+    },
+    "Text": {
+      "Flowfield source set: ": "已设置流场源方块：",
+      "No source selected. Left click a block first!": "尚未选择源方块，请先左击一个方块！",
+      "Printed collisionFlowField entries to client log!": "已将 collisionFlowField 条目写入客户端日志！"
+    }
+  },
+  "commercially": {
+    "Version": "0.1.1",
+    "Keys": {
+      "commercially:tooltip-parent": "选择此对象所属的上级对象。",
+      "commercially:open-gui": "打开管理界面",
+      "viconomy:doesnt-own": "它不属于你。"
+    },
+    "Methods": {
+      "Commercially.Common.GUI.Tabs.GuiBlockEntityDebugTab": [
+        "Compose"
+      ]
+    },
+    "Text": {
+      "Name: ": "名称：",
+      "N/A": "无",
+      "Ownable Type: ": "产权对象类型：",
+      "Admin Owned: ": "归管理员所有：",
+      "Owner Name: ": "所有者：",
+      "Owner UID: ": "所有者 UID：",
+      "Ownership ID: ": "产权 ID：",
+      "Parent ID: ": "上级 ID：",
+      "Primary Material: ": "主要材料：",
+      "Secondary Material: ": "次要材料：",
+      "Deco Material: ": "装饰材料："
+    },
+    "Display": {
+      "True": "是",
+      "False": "否"
+    }
+  },
+  "cottageindustry": {
+    "Version": "1.4.4",
+    "Keys": {
+      "game:Launch": "完成建造"
+    }
+  },
+  "dynamicseasonaltemperature": {
+    "Version": "1.6.0",
+    "Methods": {
+      "DynamicSeasonalTemperature.BlockEntityTemporalTempForecaster": [
+        "GetBlockInfo"
+      ],
+      "DynamicSeasonalTemperature.DynamicSeasonalTemperatureModSystem": [
+        "BuildForecastText"
+      ]
+    },
+    "Text": {
+      "Forecaster is disabled in server config.": "服务器已禁用时序温度预报器。",
+      "Current Anomaly: ": "当前气温偏差：",
+      "Micro-Climate: ": "局地气候：",
+      "Forecast for Year ": "年度气温预报：",
+      "[local caps: ": "[当地温差上限：",
+      "Month ": "月份 "
+    },
+    "Display": {
+      "January": "1月",
+      "February": "2月",
+      "March": "3月",
+      "April": "4月",
+      "May": "5月",
+      "June": "6月",
+      "July": "7月",
+      "August": "8月",
+      "September": "9月",
+      "October": "10月",
+      "November": "11月",
+      "December": "12月",
+      "Standard": "常规",
+      "Alpine / Barren Peak": "高山或荒峰",
+      "Coastal / Maritime": "沿海或海洋",
+      "Frost Hollow / Basin": "霜洼或盆地",
+      "Jungle / Rainforest": "丛林或雨林",
+      "Temperate Forest": "温带森林",
+      "Arid / Badlands": "干旱区或恶地",
+      "Open Plains / Steppe": "开阔平原或草原",
+      "Near average": "接近常年平均气温",
+      "Scarcely above average": "略高于常年平均气温",
+      "Scarcely below average": "略低于常年平均气温",
+      "Marginally above average": "微微高于常年平均气温",
+      "Marginally below average": "微微低于常年平均气温",
+      "Slightly above average": "稍稍高于常年平均气温",
+      "Slightly below average": "稍稍低于常年平均气温",
+      "Perceptibly above average": "小幅高于常年平均气温",
+      "Perceptibly below average": "小幅低于常年平均气温",
+      "Noticeably above average": "明显高于常年平均气温",
+      "Noticeably below average": "明显低于常年平均气温",
+      "Decidedly above average": "较明显地高于常年平均气温",
+      "Decidedly below average": "较明显地低于常年平均气温",
+      "Moderately above average": "适度高于常年平均气温",
+      "Moderately below average": "适度低于常年平均气温",
+      "Substantially above average": "较大幅度高于常年平均气温",
+      "Substantially below average": "较大幅度低于常年平均气温",
+      "Significantly above average": "显著高于常年平均气温",
+      "Significantly below average": "显著低于常年平均气温",
+      "Greatly above average": "大幅高于常年平均气温",
+      "Greatly below average": "大幅低于常年平均气温",
+      "Unusually above average": "异乎寻常地高于常年平均气温",
+      "Unusually below average": "异乎寻常地低于常年平均气温",
+      "Abnormally above average": "异常高于常年平均气温",
+      "Abnormally below average": "异常低于常年平均气温",
+      "Extremely above average": "极大幅度高于常年平均气温",
+      "Extremely below average": "极大幅度低于常年平均气温",
+      "Profoundly above average": "远远高于常年平均气温",
+      "Profoundly below average": "远远低于常年平均气温",
+      "Historically above average": "创纪录地高于常年平均气温",
+      "Historically below average": "创纪录地低于常年平均气温"
+    }
+  },
+  "envelopes": {
+    "Version": "3.9.3",
+    "Methods": {
+      "Envelopes.Items.ItemSealableParcel": [
+        "GetHeldItemName"
+      ]
+    },
+    "Text": {
+      " (contains ": "（内装：",
+      ")": "）"
+    }
+  },
+  "flowerbeds": {
+    "Version": "1.0.3",
+    "Keys": {
+      "game:blockhelp-flowerbed-decor": "放置装饰物"
+    }
+  },
+  "foragersgamble": {
+    "Version": "1.3.2",
+    "Settings": {
+      "General": "常规",
+      "Dying will make you forget what foods are named and whether they are dangerous": "死亡后会忘记食物的名称以及它们是否有害。",
+      "How much knowledge you gain each time you eat": "每次进食获得的知识量。",
+      "Multiplier when you nibble. Lower values reduce poison damage and satiety gain": "小口试吃时的倍率。数值越低，中毒伤害和获得的饱食度就越少。",
+      "Journal is consumed on learning from them. If false, journals are persistent and are never consumed on use": "从日志中学到知识后消耗该日志。关闭后，日志可以反复使用。",
+      "Shuffle": "随机打乱",
+      "Randomly shuffles damage values": "随机打乱各食物的伤害值。",
+      "Randomly shuffles healing values": "随机打乱各食物的治疗效果。",
+      "Randomly shuffles psychadelic values": "随机打乱各食物的致幻效果。",
+      "Unknowns": "未知食物",
+      "If true, ALL food items will be named 'Unknown {foodtype}' i.e. 'Unknown Fruit' until at least one of that food is eaten. This includes meat and dairy.": "启用后，所有食物（包括肉类和乳制品）都会以“未知的{foodtype}”命名，例如“未知的水果”。吃过某种食物后才能知道它的名字。",
+      "If true, mushrooms will be named 'Unknown Mushroom' until eaten and identified.": "启用后，蘑菇在尝过并辨认出来之前都显示为“未知的蘑菇”。",
+      "If true, plants and their respective edible drops will be unknown until eaten and identified.": "启用后，植物及其掉落的可食用物品在尝过并辨认出来之前都显示为未知。",
+      "Poisons": "毒素",
+      "Whether or not to use the poison onset system": "是否启用毒性发作机制。"
+    }
+  },
+  "game": {
+    "Version": "1.22.8",
+    "Keys": {
+      "game:mechanical-speed-rps": "转速：{0} 转/秒",
+      "game:Downloading mods...": "正在下载模组……",
+      "game:Use mouse wheel to adjust entity distance (hold 'Shift' for more precise adjustments)": "滚动鼠标滚轮调整实体距离，按住 Shift 可微调。",
+      "game:stackrandomizer-description-itemamount-more-items-and-check-itemtype.": "另有 {0} 种物品。完整列表请查看对应的 itemtype JSON 文件。",
+      "game:item-metalnailsandstrips-uranium": "铀钉子和垫片"
+    }
+  },
+  "gunsofhistory": {
+    "Version": "2.0.0",
+    "Methods": {
+      "GunsOfHistory.Rendering.GuiDialogPoseTuner": [
+        "Compose",
+        "Show",
+        "Copy"
+      ],
+      "GunsOfHistory.Rendering.GuiDialogPropTuner": [
+        "Compose",
+        "FillProps",
+        "Show",
+        "CopyProp",
+        "CopyHand"
+      ],
+      "GunsOfHistory.Rendering.PoseTuneSystem": [
+        "Open",
+        "OpenProps",
+        "Unreached",
+        "Report"
+      ]
+    },
+    "Text": {
+      "Pose tuner: ": "持枪姿势调整：",
+      "Pose": "姿势",
+      "Gun point": "枪上定位点",
+      "right": "右",
+      "up": "向上",
+      "forward": "向前",
+      "Copy JSON": "复制 JSON",
+      "Close": "关闭",
+      "\nPlace and hands are in blocks, a block is 16 pixels. Hands slide from the gun's Grip and Support points. Shoulders move only in first person. Elbow leans pull the elbow toward a direction where the arm is about as comfortable either way. Gun turn is in degrees about x, y, z.": "\n位置和双手偏移以格为单位，每格 16 像素。双手从枪上的 Grip 和 Support 点开始移动。肩部调整只在第一人称下生效。手臂可向两侧自然弯曲时，肘部偏向决定弯曲方向。枪械绕 x、y、z 轴的旋转以度为单位。",
+      "Copied the ": "已复制姿势 ",
+      " pose of ": "，对应枪械为 ",
+      " to the clipboard": "。内容已放入剪贴板。",
+      "Prop tuner": "装填道具调整",
+      "Step": "步骤",
+      "Prop": "道具",
+      "Stage": "阶段",
+      "Travel (0 to 1)": "进度（0 至 1）",
+      "This stage only": "仅本阶段",
+      "Scale": "缩放",
+      "Own elbow": "自定肘部偏向",
+      "Stage picks which part of the step's gesture the hands hold, and Travel how far the hand has moved through it, from 0 at its start to 1 at its end. Offset moves the prop along the gun's axes in blocks. Turn rotates it in degrees about Origin, the pivot point, in blocks. Scale sizes it. Hand slide moves the working hand from its path on this gun, in blocks, as the pose tuner's hands move. Elbow lean points the working elbow for this gun once Own elbow is on, else it follows the step's lean. Scroll over a box to nudge it. Edits show live but last only until the game restarts, so copy each entry and paste it into the file it names.": "“阶段”决定双手停在动作的哪一段，“进度”表示手从起点（0）到终点（1）移动了多远。“偏移”沿枪械的各轴移动道具。“旋转”让道具绕“原点”转动，单位为度。偏移和原点坐标以格为单位。“缩放”调整道具大小。“手部偏移”以格为单位，调整操作手相对于原路径的位置。启用“自定肘部偏向”后可单独设置肘部偏向，否则沿用本步骤的设置。在输入框上滚动滚轮可微调。修改即时生效，重启游戏后重置。请逐项复制并粘贴到指定文件。",
+      "Copy prop": "复制道具",
+      "Copy hand": "复制手部",
+      "Nothing": "无",
+      "The gun's ramrod": "枪上的通条",
+      "Stage (0 to ": "阶段 (0 至 ",
+      "This gun has no step to tune.": "这把枪没有可调整的步骤。",
+      "Hand: ": "手部：",
+      "\" on ": "\"，所属物品：",
+      "\nThis step carries no prop to trim.": "\n此步骤没有可调整的道具。",
+      "The gun's ramrod and the hand on it are placed from the gun's own model, so neither takes a trim.": "通条和握住通条的手均由枪械模型定位，无法单独调整。",
+      "\nProp: ": "\n道具：",
+      ".\nA stage's own entry wins over its step's, and the step's over \"": "。\n阶段设置优先于步骤设置，步骤设置优先于通配符 \"",
+      "Copied the \"": "已复制 \"",
+      "\" entry for ": "\" 条目，字段为 ",
+      " on ": "，所属物品：",
+      "Hold a gun in the right hand first": "请先用右手持枪",
+      "Pose tuner open: pick a pose, change its values, and they apply live. Copy JSON puts the pose on the clipboard for the gun's item file.": "已打开姿势调整界面。选择姿势并修改数值即可实时预览。点击“复制 JSON”可将姿势复制到剪贴板，供粘贴到枪械物品文件中。",
+      "Prop tuner open: pick a step, its prop, and a stage, then move the prop and the working hand. Copy prop and Copy hand put each entry on the clipboard for the file the dialog names.": "已打开道具调整界面。选择步骤、道具和阶段，再移动道具和操作手。点击“复制道具”或“复制手部”后，将对应条目粘贴到界面指定的文件中。",
+      "first person": "第一人称",
+      "outside": "第三人称",
+      "The ": "",
+      " hand is out of reach by ": "手还差 ",
+      "px (": " 像素才能够到 (",
+      "): bring the gun closer or slide the hand.": ")，请把枪移近或调整手的位置。",
+      " arm": "臂",
+      " OUT OF REACH": " 够不到",
+      ": miss ": "：偏差 ",
+      "px, elbow drop ": " 像素，肘部下垂 ",
+      "px, elbow out ": " 像素，肘部外展 ",
+      "px, elbow open ": " 像素，肘部张角 ",
+      "deg, bones ": " 度，骨长 ",
+      "px and ": " 像素和 ",
+      "px, elbow miss ": " 像素，肘部偏差 ",
+      "px, bends ": " 像素，弯曲方向：",
+      "backward": "向后",
+      "left": "左",
+      "first person gun: nearest ": "第一人称枪械：最近距离 ",
+      " blocks, near clip ": " 格，近裁剪面 ",
+      " blocks": " 格",
+      ", cut away, move the sight forward ": "，模型被裁切，请将瞄具前移 ",
+      "No arm is placed": "尚未定位手臂"
+    },
+    "Display": {
+      "Gun place": "枪械位置",
+      "Gun turn": "枪械旋转",
+      "Right hand": "右手",
+      "Left hand": "左手",
+      "Right shoulder": "右肩",
+      "Left shoulder": "左肩",
+      "Right elbow lean": "右肘偏向",
+      "Left elbow lean": "左肘偏向",
+      "hold": "右手持枪",
+      "holdOffhand": "左手持枪",
+      "sight": "瞄准（第一人称）",
+      "shoulder": "抵肩瞄准",
+      "examine": "右手检查",
+      "examineOffhand": "左手检查",
+      "examineMuzzle": "右手处理枪口",
+      "examineMuzzleOffhand": "左手处理枪口",
+      "tuck": "夹住右手枪",
+      "tuckOffhand": "夹住左手枪",
+      "Carried in the right hand, seen in both views. Gun place moves the point against the upper torso.": "右手持枪，两种视角均可见。调整枪械位置可移动枪上定位点相对于上身的位置。",
+      "A second pistol carried in the left hand, seen in both views. Gun place moves the point against the upper torso.": "左手持第二把手枪，两种视角均可见。调整枪械位置可移动枪上定位点相对于上身的位置。",
+      "Aimed, seen in first person only. Gun place puts the rear sight before the eye along the view. Gun turn tilts the sight line, z cants it.": "第一人称瞄准姿势。沿视线将照门移到眼前。旋转枪械可改变瞄准线的角度，绕 z 轴旋转可让枪身侧倾。",
+      "Aimed, seen from outside and by other players. Gun place puts the point against the right shoulder along the view.": "第三人称及其他玩家看到的瞄准姿势。沿视线调整枪械位置，使定位点抵住右肩。",
+      "Raised to examine and load, seen in both views. Gun place moves the point against the upper torso.": "举枪检查或装填，两种视角均可见。调整枪械位置可移动枪上定位点相对于上身的位置。",
+      "A second pistol raised in the left hand to examine, seen in both views. Gun place moves the point against the upper torso.": "左手举起第二把手枪检查，两种视角均可见。调整枪械位置可移动枪上定位点相对于上身的位置。",
+      "Examined while working the muzzle, seen in both views, so the muzzle comes toward the pointer. The hands hold holdRight and holdLeft, reached through viaRight and viaLeft, set in the item file.": "检查时操作枪口，两种视角均可见。枪口会朝指针靠近。双手分别经过物品文件中的 viaRight 和 viaLeft，握在 holdRight 和 holdLeft 上。",
+      "A second pistol in the left hand examined while working its muzzle, seen in both views. Gun place moves the point against the upper torso.": "操作左手第二把手枪的枪口，两种视角均可见。调整枪械位置可移动枪上定位点相对于上身的位置。",
+      "The right pistol tucked under the left arm while the right hand loads the left pistol, seen in both views. Gun place moves the point against the upper torso.": "右手给左手的枪装填时，将右手的枪夹在左臂下。两种视角均可见。调整枪械位置可移动定位点相对于上身的位置。",
+      "The left pistol tucked under the right arm while the left hand loads the right pistol, seen in both views. Gun place moves the point against the upper torso.": "左手给右手的枪装填时，将左手的枪夹在右臂下。两种视角均可见。调整枪械位置可移动定位点相对于上身的位置。",
+      "Offset": "偏移",
+      "Turn": "旋转",
+      "Origin": "原点",
+      "Hand slide": "手部偏移",
+      "Elbow lean": "肘部偏向"
+    }
+  },
+  "hideracks": {
+    "Version": "1.0.1",
+    "Keys": {
+      "hideracks:blockhelp-oil-hide": "给兽皮涂油",
+      "hideracks:blockhelp-salt-hide": "盐渍兽皮",
+      "hideracks:blockhelp-scrape-hide": "刮皮"
+    },
+    "Methods": {
+      "HideRacks.BlockEntityHideRackStorage": [
+        "GetBlockInfo"
+      ]
+    },
+    "Text": {
+      "Empty tanning rack": "空制皮架",
+      "Stored hide: ": "架上的兽皮：",
+      "Scraping: ": "刮皮进度：",
+      "Removing bear head: ": "去除熊头进度：",
+      "Salt curing: ": "盐渍进度：",
+      "Cannot remove until curing is finished": "处理完成前无法取下兽皮",
+      "Curing: ": "熟化进度：",
+      "Right-click with empty hand to remove": "空手右击取下兽皮"
+    }
+  },
+  "immersivemaps": {
+    "Version": "1.2.1",
+    "Methods": {
+      "ImmersiveMaps.Items.ItemMap": [
+        "GetHeldItemInfo"
+      ]
+    },
+    "Text": {
+      "Position: ": "位置：",
+      "Rotation: ": "旋转角度：",
+      "Render state: ": "渲染状态：",
+      "none": "无"
+    }
+  },
+  "immersivequicklimefork": {
+    "Version": "0.1.0",
+    "Methods": {
+      "ImmersiveQuicklime.code.Blocks.BlockCalcinedFlintPile": [
+        "GetPlacedBlockName"
+      ],
+      "ImmersiveQuicklime.code.Blocks.BlockFlintBed": [
+        "GetPlacedBlockName"
+      ],
+      "ImmersiveQuicklime.code.Blocks.BlockQuicklimePile": [
+        "GetPlacedBlockName"
+      ]
+    },
+    "Text": {
+      "Calcined Flint Pile": "煅烧燧石堆",
+      "Flint Bed": "燧石床",
+      "Quicklime Pile": "生石灰堆"
+    }
+  },
+  "integratedmodmanager": {
+    "Version": "1.1.4"
+  },
+  "jaunt": {
+    "Version": "3.4.0",
+    "Keys": {
+      "jaunt:instrument-skill-stay": "原地等候"
+    },
+    "Settings": {
+      "Stamina HUD": "体力条",
+      "Local stamina HUD settings.": "本地体力条显示设置。",
+      "Show stamina HUD": "显示体力条",
+      "Hide stamina bar when full": "体力充满时隐藏体力条",
+      "Stamina bar location": "体力条位置",
+      "Above health": "生命条上方",
+      "Above hunger": "饱食度条上方",
+      "Above temporal stability": "时空稳态齿轮上方",
+      "Stamina bar width multiplier": "体力条宽度倍率",
+      "Scales the width of the stamina bar relative to Jaunt's default.": "相对于 Jaunt 默认宽度缩放体力条。",
+      "Stamina bar horizontal offset": "体力条水平偏移",
+      "Moves the stamina bar horizontally in GUI-scaled pixels.": "水平移动体力条，单位为随界面缩放的像素。",
+      "Stamina bar vertical offset": "体力条垂直偏移",
+      "Moves the stamina bar vertically in GUI-scaled pixels.": "垂直移动体力条，单位为随界面缩放的像素。",
+      "Gait Icon": "步态图标",
+      "Local gait icon settings.": "本地步态图标显示设置。",
+      "Show Gait Icons": "显示步态图标",
+      "Gait icon horizontal offset": "步态图标水平偏移",
+      "Moves the gait icon horizontally in GUI-scaled pixels.": "水平移动步态图标，单位为随界面缩放的像素。",
+      "Gait icon vertical offset": "步态图标垂直偏移",
+      "Moves the gait icon vertically in GUI-scaled pixels.": "垂直移动步态图标，单位为随界面缩放的像素。",
+      "Gait icon size": "步态图标大小",
+      "Sets the gait icon size in GUI-scaled pixels.": "设置步态图标大小，单位为随界面缩放的像素。",
+      "Global Stamina": "全局体力设置",
+      "Server-side multipliers applied by Jaunt's stamina behavior.": "服务器为 Jaunt 体力系统设置的倍率。",
+      "Stamina regeneration multiplier": "体力恢复倍率",
+      "Multiplies stamina regeneration for all entities using Jaunt stamina.": "调整所有使用 Jaunt 体力系统的实体的体力恢复速度。",
+      "Swimming stamina cost multiplier": "游泳体力消耗倍率",
+      "Multiplies stamina consumed while swimming.": "调整游泳时消耗的体力。",
+      "Fleeing stamina cost multiplier": "逃跑体力消耗倍率",
+      "Multiplies stamina consumed by AI entities while fleeing. This does not affect mounted gait stamina costs.": "调整生物逃跑时消耗的体力。骑乘时各步态的体力消耗单独计算。",
+      "Default Stamina Behavior": "默认体力设置",
+      "Server-side fallback values used when an entity does not define its own.": "实体未单独设置时，服务器采用以下默认值。",
+      "Default maximum stamina": "默认体力上限",
+      "Default sprint fatigue": "默认冲刺疲劳值",
+      "Default swim fatigue": "默认游泳疲劳值",
+      "Default base fatigue rate": "默认基础疲劳累积速度",
+      "Default stamina regeneration rate": "默认体力恢复速度",
+      "Default wounded regeneration penalty": "受伤时的默认体力恢复惩罚",
+      "Default mounted regeneration penalty": "被骑乘时的默认体力恢复惩罚",
+      "Do not flee when exhausted by default": "默认在体力耗尽时停止逃跑",
+      "Fallback behavior for whether entities stop fleeing when exhausted. Potentially broken.": "设置实体在体力耗尽时是否默认停止逃跑。此选项可能失效。",
+      "Diagnostics": "诊断",
+      "Developer-facing server diagnostics.": "供开发者使用的服务器诊断选项。",
+      "Debug mode": "调试模式"
+    },
+    "Methods": {
+      "Jaunt.Behaviors.EntityBehaviorJauntLookAt": [
+        "GetInfoText"
+      ],
+      "Jaunt.Behaviors.EntityBehaviorJauntRidingExperience": [
+        "GetInfoText"
+      ]
+    },
+    "Text": {
+      "Target Type: ": "目标类型：",
+      " | tracking: ": " | 追踪中：",
+      "Riding Lvl: ": "骑术等级：",
+      " | XP: ": " | 经验：",
+      " | Next level in: ": " | 距下一级还需："
+    },
+    "Display": {
+      "None": "无",
+      "AnyCreature": "任意生物",
+      "Preferred": "偏好目标",
+      "Priority": "优先目标",
+      "AnyPlayer": "任意玩家",
+      "OwnedPlayer": "主人",
+      "Item": "物品",
+      "Food": "食物",
+      "TaskTarget": "任务目标"
+    }
+  },
+  "kevinsfurniture": {
+    "Version": "1.9.0",
+    "Keys": {
+      "This item does not hang. Sorry :(": "这件东西挂不起来呀。:("
+    },
+    "Methods": {
+      "kevinsfurniture.BlockEntityStove": [
+        "GetBlockInfo"
+      ]
+    },
+    "Text": {
+      "Burn time remaining:": "剩余燃烧时间：",
+      "open me: control right click": "按住 Ctrl 右击打开",
+      "Cooked: ": "烹饪进度：",
+      "stove temp:": "炉温：",
+      "complex recipe info below": "复合食谱详情",
+      "empty burner": "炉灶上没有东西",
+      "s / ": " 秒 / ",
+      "s": " 秒"
+    },
+    "Display": {
+      "True": "正在燃烧",
+      "False": "未点燃"
+    }
+  },
+  "loggingmod": {
+    "Version": "0.3.7",
+    "Keys": {
+      "loggingmod:workstation-firewood-loaded": "已放入 {0} 根木柴"
+    }
+  },
+  "portcullis": {
+    "Version": "1227.0.5",
+    "Keys": {
+      "game:This LargeDoor cannot be opened by hand.": "这扇大门无法徒手打开。",
+      "game:This Drawbridge cannot be opened by hand.": "这座吊桥无法徒手升降。",
+      "game:This Portcullis cannot be opened by hand.": "这道闸门无法徒手升降。",
+      "game:blockhelp-firepit-empty": "铺上干草",
+      "game:blockhelp-firepit-construct": "添加燃料",
+      "game:blockhelp-stonerack-place": "放入石料",
+      "game:blockhelp-stonerack-take": "取出石料"
+    }
+  },
+  "realisticwater": {
+    "Version": "0.4.0",
+    "Overrides": {
+      "game:worldconfig-category-realisticwater": {
+        "Original": "Realistic Water",
+        "Translation": "真实水体"
+      },
+      "game:worldattribute-RWEnableRivulets": {
+        "Original": "Enable rivulets",
+        "Translation": "启用山间细流"
+      },
+      "game:worldattribute-RWEnableRivulets-desc": {
+        "Original": "Enable or disable mountainside rivulets (rapids are always enabled)",
+        "Translation": "启用或禁用山坡上的细流（急流始终启用）"
+      },
+      "game:worldattribute-RWEnableLakeExtension": {
+        "Original": "Enable lake extension",
+        "Translation": "启用湖泊扩展"
+      },
+      "game:worldattribute-RWEnableLakeExtension-desc": {
+        "Original": "If enabled, new water sources will be created when digging at the border of a lake, allowing the creation of navigable canals",
+        "Translation": "启用后，在湖岸挖掘会生成新的水源，可借此开凿通航运河。"
+      },
+      "game:worldattribute-RWFlowSearchDistance": {
+        "Original": "Flow search distance",
+        "Translation": "水流寻路距离"
+      },
+      "game:worldattribute-RWFlowSearchDistance-desc": {
+        "Original": "The maximum distance water looks ahead when seeking downward paths. Smaller numbers produce more wetlands, bigger numbers produce more flowing streams",
+        "Translation": "水流寻找向下流动路径时向前探查的最大距离。数值较小会形成更多湿地，较大则会形成更多流动的溪流。"
+      },
+      "game:worldattribute-RWFlowSearchDistance-unit": {
+        "Original": "{0} blocks",
+        "Translation": "{0} 格"
+      }
+    }
+  },
+  "realsmoke": {
+    "Version": "2.0.0",
+    "Overrides": {
+      "realsmoke:realsmokeguide-title": {
+        "Original": "Real Smoke",
+        "Translation": "真实烟雾"
+      }
+    }
+  },
+  "rkncrafting": {
+    "Version": "1.4.7",
+    "Methods": {
+      "RknCrafting.Entities.ItemUnfinishedCraft": [
+        "GetHeldItemInfo",
+        "GetHeldItemName"
+      ]
+    },
+    "Text": {
+      "ERROR: Could not get used tools!": "错误：无法获取已用工具！",
+      "Used tools: ": "已用工具：",
+      "ERROR: Unknown output": "错误：产物未知",
+      "Unfinished ": "未完成的"
+    }
+  },
+  "scaffolding": {
+    "Version": "1.4.1",
+    "Overrides": {
+      "game:tabname-scaffolding": {
+        "Original": "Scaffolding",
+        "Translation": "脚手架"
+      }
+    }
+  },
+  "shipwright": {
+    "Version": "1.5.1",
+    "Keys": {
+      "game:Launch": "完成建造",
+      "game:Raisemast": "竖起桅杆",
+      "game:Moveboat": "移动船只"
+    }
+  },
+  "smithingplusplus": {
+    "Version": "1.10.7",
+    "Methods": {
+      "SmithingPlus.StoneSmithing.AnvilHitDisplayPatch": [
+        "Postfix_GetBlockInfo"
+      ],
+      "SmithingPlus.StoneSmithing.AnvilPartHitDisplayPatch": [
+        "Postfix_GetBlockInfo"
+      ]
+    },
+    "Text": {
+      "Hits left: ": "剩余锤击次数："
+    }
+  },
+  "stonebakeoven": {
+    "Version": "1.4.1",
+    "Methods": {
+      "StoneBakeOven.BlockEntityOvenBakingTop": [
+        "GetBlockInfo"
+      ]
+    },
+    "Text": {
+      "Temperature: {0}": "温度：{0}",
+      "Temperature: {0}°C": "温度：{0}°C"
+    }
+  },
+  "vinconomy": {
+    "Version": "6.0.3",
+    "Keys": {
+      "vinconomy:gui-f-shop": "所属商店：{0}",
+      "vinconomy:gui-single-use": "一次性",
+      "vinconomy:gui-reusable": "可重复使用",
+      "vinconomy:gui-f-coupon-text": "{0}优惠券\n{3}：{1}（{2}）",
+      "vinconomy:gui-ledger-error": "无法读取账目（商品 {0}，货币 {1}）：{2}",
+      "vinconomy:generic-sculpture": "雕塑",
+      "vinconomy:stall-remove": "取出商品",
+      "vinconomy:stall-remove-bulk": "批量取出商品",
+      "vinconomy:tabname-coupon-cutter": "优惠券切割器",
+      "vinconomy:gui-error-tell-the-dev": "请将以下错误告知模组作者：",
+      "vinconomy:tooltip-sculpture-width": "设置雕塑的宽度和长度。",
+      "vinconomy:tooltip-sculpture-height": "设置雕塑的高度。",
+      "vinconomy:item-shopcoupon": "商店优惠券",
+      "vinconomy:item-stallcoupon": "摊位优惠券",
+      "vinconomy:item-book-tenretni-brickred": "Tenretni 档案册（砖红色）",
+      "vinconomy:item-book-tenretni-cherryred": "Tenretni 档案册（樱红色）",
+      "vinconomy:item-book-tenretni-darkbeige": "Tenretni 档案册（深米色）",
+      "vinconomy:item-book-tenretni-darkgray": "Tenretni 档案册（深灰色）",
+      "vinconomy:item-book-tenretni-darkgreen": "Tenretni 档案册（深绿色）",
+      "vinconomy:item-book-tenretni-darkolive": "Tenretni 档案册（深橄榄色）",
+      "vinconomy:item-book-tenretni-gray": "Tenretni 档案册（灰色）",
+      "vinconomy:item-book-tenretni-olive": "Tenretni 档案册（橄榄色）",
+      "vinconomy:item-book-tenretni-orange": "Tenretni 档案册（橙色）",
+      "vinconomy:item-book-tenretni-orangebrown": "Tenretni 档案册（橙棕色）",
+      "vinconomy:item-book-tenretni-purple": "Tenretni 档案册（紫色）",
+      "vinconomy:item-book-tenretni-purpleorange": "Tenretni 档案册（紫橙色）",
+      "vinconomy:item-book-tenretni-teal": "Tenretni 档案册（蓝绿色）"
+    },
+    "Methods": {
+      "Vinconomy.ItemTypes.ItemCoupon": [
+        "GetHeldItemInfo"
+      ],
+      "Vinconomy.ItemTypes.ItemSculptureBundle": [
+        "GetHeldItemInfo"
+      ]
+    },
+    "Text": {
+      "This item seems to be misconfigured. How did you get a hold of this?": "这件物品的配置好像有问题。你是怎么拿到它的？",
+      "Valid Shops:": "适用商店：",
+      "All Shops owned by ": "适用于以下店主名下的所有商店：",
+      "Item Blacklist": "物品黑名单",
+      "Item Whitelist": "物品白名单",
+      "Sculpture: ": "雕塑：",
+      "Size: ": "尺寸："
+    }
+  },
+  "vintagecanvas": {
+    "Version": "1.4.5",
+    "Methods": {
+      "VintageCanvas.src.Items.ItemBrush": [
+        "GetHeldItemInfo"
+      ],
+      "VintageCanvas.src.Items.ItemPastel": [
+        "GetHeldItemInfo"
+      ],
+      "VintageCanvas.src.Items.ItemPigment": [
+        "GetHeldItemInfo"
+      ],
+      "VintageCanvas.src.Blocks.BlockCanvas": [
+        "GetPlacedBlockInfo",
+        "GetHeldItemInfo"
+      ],
+      "VintageCanvas.src.Blocks.BlockEasel": [
+        "GetPlacedBlockInfo",
+        "GetHeldItemInfo"
+      ],
+      "VintageCanvas.src.Blocks.BlockFrescoPlaster": [
+        "GetHeldItemInfo"
+      ],
+      "VintageCanvas.src.Blocks.BlockPaintJar": [
+        "GetHeldItemInfo"
+      ],
+      "VintageCanvas.src.Blocks.BlockPalette": [
+        "GetPlacedBlockInfo",
+        "GetHeldItemInfo"
+      ]
+    },
+    "Text": {
+      "\nUse a paint jar or palette to pick your paint. Use a jar of turpentine to thin the paint, or sneak+click to clean the brush.\n\nA brush without paint serves as a blending tool.\n": "\n用画笔点击颜料罐或调色板蘸取颜料。点击松节油罐可稀释颜料，潜行时点击可洗净画笔。\n\n干净的画笔可用来晕染。\n",
+      "\nA simple tool for making monochromatic sketches.": "\n绘制单色素描的简单工具。",
+      "\nRight-click onto a jar of oil or tempera in order to make your paint.": "\n右击装有油或蛋彩媒介剂的罐子，调制颜料。",
+      "\nPlace onto an easel to paint. When on the wall, right-click with a plank to create a frame.": "\n放在画架上即可作画。挂到墙上后，手持木板右击可加装画框。",
+      "\nA small, portable frame for holding similarly small canvases while you paint.": "\n便携的小画架，适合支撑小幅画布。",
+      "\nAn imposing frame that will hold the biggest of canvases as you work.": "\n宽大结实的画架，连最大的画布也放得下。",
+      "\nRight-click onto a chiselled block to make a paintable surface.": "\n右击凿刻过的方块，抹上一层可供绘画的灰泥。",
+      "\nFill with oil, then add a pigment to create your paint.": "\n先装入油，再加入色粉调制颜料。",
+      "\nMade from crushed lapis lazuli.": "\n用青金石磨成的粉末制成。",
+      "\nMade from crushed cinnabar.": "\n用朱砂磨成的粉末制成。",
+      "\nReady to be placed down and used to colour a paint brush or palette.": "\n放下后即可给画笔或调色板蘸上颜料。",
+      "\nClick with a paintbrush to dilute your paint, or sneak+click to clean it off completely.": "\n用画笔点击可稀释颜料，潜行时点击可彻底洗净画笔。",
+      "\nRight-click with a pigment to finish your paint.": "\n手持色粉右击，完成颜料调制。",
+      "\nA place to store and mix your paints. Choose your slot and right-click a paint jar to add it to the mix.\n\nWhile held in the off-hand, you can quickly swap paints on your brush with F.": "\n用来存放和混合颜料。选好色格后，右击颜料罐即可加入颜料。\n\n副手拿着调色板时，按 F 可快速切换画笔上的颜色。",
+      "Paint on brush: ": "画笔上的颜料：",
+      "Paint in slot: ": "色格中的颜料：",
+      "Name: ": "名称：",
+      "\nAuthor: ": "\n作者："
+    }
+  },
+  "vsdirector": {
+    "Version": "1.0.4-pre.10",
+    "Overrides": {
+      "vsdirector:inspector-shape": {
+        "Original": "Shape",
+        "Translation": "模型形状"
+      },
+      "vsdirector:creation-p3-Bezier": {
+        "Original": "Bezier",
+        "Translation": "贝塞尔"
+      },
+      "vsdirector:replay-element-interpolation-hermite": {
+        "Original": "Hermite",
+        "Translation": "埃尔米特"
+      },
+      "vsdirector:replay-entity-popup-ghost": {
+        "Original": "回放 Ghost",
+        "Translation": "回放演员"
+      },
+      "vsdirector:follow-fov": {
+        "Original": "FOV",
+        "Translation": "视野角"
+      }
+    },
+    "Keys": {
+      "vsdirector:record-worker-assigned": "当前客户端已分配到录制轨道“{0}”。",
+      "vsdirector:record-worker-unassigned": "已取消当前客户端的录制轨道分配。",
+      "vsdirector:record-start-requested": "已请求开始同步录制（{0}）。",
+      "vsdirector:record-stop-requested": "已请求停止同步录制。",
+      "vsdirector:record-monitor-waiting": "正在等待服务器发送录制状态……",
+      "vsdirector:record-monitor-status": "录制会话：{0}\n状态：{1}\n玩家：{2}\n轨道：{3}\n录制客户端数：{4}\n消息：{5}",
+      "vsdirector:record-monitor-phase-unassigned": "未分配",
+      "vsdirector:record-monitor-phase-registered": "已注册",
+      "vsdirector:record-monitor-phase-armed": "已就绪",
+      "vsdirector:record-monitor-phase-recording": "录制中",
+      "vsdirector:record-monitor-phase-stopped": "已停止",
+      "vsdirector:record-monitor-phase-error": "出错",
+      "vsdirector:record-worker-limit": "录制客户端数量已达上限。",
+      "vsdirector:record-session-active": "已有录制会话在进行。",
+      "vsdirector:record-not-active": "当前没有进行中的录制会话。",
+      "vsdirector:record-output-boundary": "视频和音频由当前客户端的 OBS 场景录制。",
+      "vsdirector:action-workflow-not-found": "找不到指定的动作工作流。",
+      "vsdirector:action-workflow-ghost-required": "动作工作流中至少要有一名独立的回放演员。",
+      "vsdirector:action-workflow-live-started": "已开始实时播放动作工作流“{0}”。",
+      "vsdirector:action-workflow-live-finished": "动作工作流“{0}”已播放完毕。",
+      "vsdirector:session-source-readonly": "此会话的回放源为只读，无法删除。",
+      "vsdirector:action-library-actions": "动作",
+      "vsdirector:action-library-expressions": "表情",
+      "vsdirector:action-library-models": "模型",
+      "vsdirector:record-monitor-title": "同步录制状态",
+      "vsdirector:workspace-live-tracks": "实时录制轨道（{0}）",
+      "vsdirector:sync-recording-assign": "将当前客户端分配到此轨道",
+      "vsdirector:workspace-live-plan": "实时录制方案",
+      "vsdirector:sync-recording-start": "开始同步录制",
+      "vsdirector:sync-recording-stop": "停止同步录制",
+      "vsdirector:sync-recording-unassign": "取消轨道分配",
+      "vsdirector:actions": "动作",
+      "vsdirector:workspace-output": "输出",
+      "vsdirector:workspace-live-plan-detail": "轨道：{0}\n录制方式：{1}（{2}）\n帧率：{3} 帧/秒\n输出目录：{4}",
+      "vsdirector:workspace-live-take-replay-on": "同步保存本次录制的回放源",
+      "vsdirector:workspace-live-take-replay-off": "本次录制不保存回放源",
+      "vsdirector:workspace-live-framebuffer-boundary": "录制画面取自当前客户端的帧缓冲区。"
+    }
+  },
+  "vsinstrumentsredux": {
+    "Version": "2.3.0",
+    "Keys": {
+      "game:Open Songbook Library": "打开曲库"
+    },
+    "Settings": {
+      "Client Audio Settings": "客户端音频设置",
+      "Configure personal audio preferences, such as extreme 3D panning and forced 2D stereo.": "设置个人音频偏好，例如强烈的三维声像效果和强制使用双声道立体声。",
+      "Disable 3D Panning for Local Player": "关闭自己演奏时的三维声像效果",
+      "Force All Music to 2D": "所有音乐均使用双声道立体声",
+      "Server Settings": "服务器设置",
+      "Configure crafting recipes and server-wide rules for VS Instruments Redux.": "设置乐器模组的合成配方和全服规则。",
+      "Allow Client Local ABCs": "允许客户端使用本地 ABC 乐谱",
+      "Enable Accordion Recipe": "启用手风琴的合成配方",
+      "Enable Acoustic Bass Recipe": "启用原声贝斯的合成配方",
+      "Enable Acoustic Guitar Recipe": "启用原声吉他的合成配方",
+      "Enable Autoharp Recipe": "启用和弦琴的合成配方",
+      "Enable Bagpipes Recipe": "启用风笛的合成配方",
+      "Enable Balalaika Recipe": "启用巴拉莱卡琴的合成配方",
+      "Enable Banjo Recipe": "启用班卓琴的合成配方",
+      "Enable Bass Plucked Recipe": "启用低音提琴（拨奏）的合成配方",
+      "Enable Bass Recipe": "启用低音提琴的合成配方",
+      "Enable Bassoon Recipe": "启用巴松管的合成配方",
+      "Enable Bongo Drums Recipe": "启用邦戈鼓的合成配方",
+      "Enable Cat Toy Piano Recipe": "启用猫咪玩具钢琴的合成配方",
+      "Enable Cello Plucked Recipe": "启用大提琴（拨奏）的合成配方",
+      "Enable Cello Recipe": "启用大提琴的合成配方",
+      "Enable Choir Recipe": "启用合唱谱集的合成配方",
+      "Enable Clarinet Recipe": "启用单簧管的合成配方",
+      "Enable Conch Recipe": "启用海螺笛的合成配方",
+      "Enable Conga Drums Recipe": "启用康加鼓的合成配方",
+      "Enable Crumhorn Recipe": "启用克鲁姆弯管的合成配方",
+      "Enable Didgeridoo Recipe": "启用迪吉里杜管的合成配方",
+      "Enable Dizi Recipe": "启用笛子的合成配方",
+      "Enable Drum Kit Recipe": "启用鼓的合成配方",
+      "Enable Drum Machine Recipe": "启用鼓机的合成配方",
+      "Enable Dulcimer Recipe": "启用扬琴的合成配方",
+      "Enable Electric Bass Recipe": "启用电贝斯的合成配方",
+      "Enable Erhu Recipe": "启用二胡的合成配方",
+      "Enable Fife Recipe": "启用短笛的合成配方",
+      "Enable Flute Recipe": "启用长笛的合成配方",
+      "Enable French Horn Recipe": "启用圆号的合成配方",
+      "Enable Fretless Bass Recipe": "启用无品贝斯的合成配方",
+      "Enable Glass Armonica Recipe": "启用玻璃琴的合成配方",
+      "Enable Glockenspiel Recipe": "启用钟琴的合成配方",
+      "Enable Gong Recipe": "启用锣的合成配方",
+      "Enable Guzheng Recipe": "启用古筝的合成配方",
+      "Enable Hammered Dulcimer Recipe": "启用扬琴的合成配方",
+      "Enable Handpan Recipe": "启用手碟的合成配方",
+      "Enable Harmonica Recipe": "启用口琴的合成配方",
+      "Enable Harp Recipe": "启用竖琴的合成配方",
+      "Enable Harpsichord Recipe": "启用羽管键琴的合成配方",
+      "Enable Headphonograph Recipe": "启用头戴留声机的合成配方",
+      "Enable Hurdy Gurdy Recipe": "启用轮擦提琴的合成配方",
+      "Enable Jaw Harp Recipe": "启用口簧琴的合成配方",
+      "Enable Kalimba Recipe": "启用卡林巴拇指琴的合成配方",
+      "Enable Koto Recipe": "启用日本筝的合成配方",
+      "Enable Lead Guitar Recipe": "启用主音吉他的合成配方",
+      "Enable Log Drum Recipe": "启用原木鼓的合成配方",
+      "Enable Lyre Recipe": "启用里拉琴的合成配方",
+      "Enable Marimba Recipe": "启用马林巴琴的合成配方",
+      "Enable Meow Synth Recipe": "启用猫叫合成器的合成配方",
+      "Enable Music Box Recipe": "启用八音盒的合成配方",
+      "Enable Music Lectern Recipe": "启用乐谱台的合成配方",
+      "Enable Nylon Guitar Recipe": "启用尼龙弦吉他的合成配方",
+      "Enable Oboe Recipe": "启用双簧管的合成配方",
+      "Enable Ocarina Recipe": "启用陶笛的合成配方",
+      "Enable Overdrive Guitar Recipe": "启用过载吉他的合成配方",
+      "Enable Pan Flute Recipe": "启用排箫的合成配方",
+      "Enable Phonograph Cylinder Recipe": "启用蜡筒的合成配方",
+      "Enable Phonograph Recipe": "启用留声机的合成配方",
+      "Enable Piano Bench Recipe": "启用钢琴凳的合成配方",
+      "Enable Piano Recipe": "启用钢琴的合成配方",
+      "Enable Piccolo Recipe": "启用短笛的合成配方",
+      "Enable Pipa Recipe": "启用琵琶的合成配方",
+      "Enable Pipe Organ Recipe": "启用管风琴的合成配方",
+      "Enable Portable Phonograph Recipe": "启用便携留声机的合成配方",
+      "Enable Qud Recipe": "启用乌德琴的合成配方",
+      "Enable Recorder Recipe": "启用竖笛的合成配方",
+      "Enable Saw Synth Recipe": "启用锯齿波合成器的合成配方",
+      "Enable Saxophone Recipe": "启用萨克斯管的合成配方",
+      "Enable Saz Recipe": "启用萨兹琴的合成配方",
+      "Enable Shamisen Recipe": "启用三味线的合成配方",
+      "Enable Sitar Recipe": "启用西塔琴的合成配方",
+      "Enable Square Synth Recipe": "启用方波合成器的合成配方",
+      "Enable Standing Piano Recipe": "启用立式钢琴的合成配方",
+      "Enable Steel Drum Recipe": "启用钢鼓的合成配方",
+      "Enable Synth Bass Recipe": "启用贝斯合成器的合成配方",
+      "Enable Tabla Drums Recipe": "启用塔布拉鼓的合成配方",
+      "Enable Taiko Drum Recipe": "启用太鼓的合成配方",
+      "Enable Tambourine Recipe": "启用铃鼓的合成配方",
+      "Enable Theremin Recipe": "启用特雷门琴的合成配方",
+      "Enable Timpani Recipe": "启用定音鼓的合成配方",
+      "Enable Tin Whistle Recipe": "启用锡笛的合成配方",
+      "Enable Triangle Recipe": "启用三角铁的合成配方",
+      "Enable Trombone Recipe": "启用长号的合成配方",
+      "Enable Trumpet Recipe": "启用小号的合成配方",
+      "Enable Tuba Recipe": "启用大号的合成配方",
+      "Enable Tubular Bells Recipe": "启用管钟的合成配方",
+      "Enable Ukelele Recipe": "启用尤克里里的合成配方",
+      "Enable Vibraphone Recipe": "启用颤音琴的合成配方",
+      "Enable Viola Plucked Recipe": "启用中提琴（拨奏）的合成配方",
+      "Enable Viola Recipe": "启用中提琴的合成配方",
+      "Enable Violin Plucked Recipe": "启用小提琴（拨奏）的合成配方",
+      "Enable Violin Recipe": "启用小提琴的合成配方",
+      "Enable Warm Pad Recipe": "启用暖音铺底合成器的合成配方",
+      "Enable Wood Block Recipe": "启用木鱼的合成配方",
+      "Enable Xylophone Recipe": "启用木琴的合成配方"
+    },
+    "Methods": {
+      "VSInstrumentsRedux.BlockEntityLectern": [
+        "GetBlockInfo"
+      ],
+      "VSInstrumentsRedux.BlockMusicBox": [
+        "GetHeldItemName",
+        "GetPlacedBlockName",
+        "GetHeldItemInfo"
+      ],
+      "VSInstrumentsRedux.BlockEntityPhonograph": [
+        "GetBlockInfo",
+        "OnClientTick"
+      ],
+      "VSInstrumentsRedux.ItemCylinder": [
+        "GetHeldItemName",
+        "GetHeldItemInfo"
+      ],
+      "VSInstrumentsRedux.ItemSheetMusic": [
+        "GetHeldItemName",
+        "GetHeldItemInfo"
+      ],
+      "VSInstrumentsRedux.GuiDialogLectern": [
+        ".ctor",
+        "ComposeDialogDynamic"
+      ],
+      "VSInstrumentsRedux.GuiDialogLectern+<>c__DisplayClass9_3": [
+        "<ComposeDialogDynamic>b__16"
+      ],
+      "VSInstrumentsRedux.GuiDialogMusicWard": [
+        "SetupDialog"
+      ],
+      "VSInstrumentsRedux.GuiDialogFreestyle": [
+        ".ctor",
+        "RefreshMidiDevices",
+        "ConnectToMidiDevice",
+        "SetupDialog"
+      ],
+      "VSInstrumentsRedux.GuiDialogFreestyle+<>c__DisplayClass38_0": [
+        "<OnMidiDeviceError>b__0"
+      ],
+      "VSInstrumentsRedux.GuiDialogLectern+<>c__DisplayClass9_1": [
+        "<ComposeDialogDynamic>b__11"
+      ],
+      "VSInstrumentsRedux.GuiDialogLectern+<>c__DisplayClass9_2": [
+        "<ComposeDialogDynamic>b__13"
+      ],
+      "VSInstrumentsRedux.GuiDialogMusicBox": [
+        "ComposeDialog"
+      ],
+      "VSInstrumentsRedux.GuiDialogMusicBox+<>c__DisplayClass19_1": [
+        "<ComposeDialog>b__15"
+      ],
+      "VSInstrumentsRedux.GuiDialogPhonograph": [
+        "ComposeDialogDynamic"
+      ],
+      "VSInstrumentsRedux.GuiDialogPhonograph+<>c__DisplayClass29_1": [
+        "<ComposeDialogDynamic>b__26"
+      ],
+      "VSInstrumentsRedux.GuiDialogPortablePhonograph": [
+        "ComposeDialogDynamic"
+      ],
+      "VSInstrumentsRedux.GuiDialogPortablePhonograph+<>c__DisplayClass35_1": [
+        "<ComposeDialogDynamic>b__27"
+      ],
+      "VSInstrumentsRedux.GuiDialogSongbook": [
+        "ComposeDialog"
+      ],
+      "VSInstrumentsRedux.GuiDialogSongbook+<>c__DisplayClass31_1": [
+        "<ComposeDialog>b__27"
+      ],
+      "VSInstrumentsRedux.GuiDialogSheetMusicConfirm": [
+        "OnGuiOpened"
+      ],
+      "VSInstrumentsRedux.BlockEntityInstrument+<>c__DisplayClass18_0": [
+        "<OnInteract>b__1"
+      ],
+      "VSInstrumentsRedux.BlockEntityInstrument+<>c__DisplayClass18_3": [
+        "<OnInteract>b__13"
+      ],
+      "VSInstrumentsRedux.BlockEntityMusicBox": [
+        "StartPlaying",
+        "StartPreviewPlaying"
+      ],
+      "VSInstrumentsRedux.BlockEntityPhonograph+<>c__DisplayClass40_0": [
+        "<OpenMenu>b__2",
+        "<OpenMenu>b__5",
+        "<OpenMenu>b__6",
+        "<OpenMenu>b__10"
+      ],
+      "VSInstrumentsRedux.BlockEntityPhonograph+<>c__DisplayClass40_3": [
+        "<OpenMenu>b__15"
+      ],
+      "VSInstrumentsRedux.ItemInstrument": [
+        "StopPlaying"
+      ],
+      "VSInstrumentsRedux.ItemInstrument+<>c__DisplayClass16_0": [
+        "<OpenMenu>b__1"
+      ],
+      "VSInstrumentsRedux.ItemInstrument+<>c__DisplayClass16_3": [
+        "<OpenMenu>b__13"
+      ],
+      "VSInstrumentsRedux.ItemPortablePhonograph": [
+        "OnClientTick",
+        "StopPlaying"
+      ],
+      "VSInstrumentsRedux.ItemPortablePhonograph+<>c__DisplayClass25_0": [
+        "<OpenMenu>b__1"
+      ],
+      "VSInstrumentsRedux.ItemPortablePhonograph+<>c__DisplayClass25_3": [
+        "<OpenMenu>b__12"
+      ],
+      "VSInstrumentsRedux.ItemSheetMusic+<>c__DisplayClass0_0": [
+        "<OnHeldInteractStart>b__0"
+      ],
+      "VSInstrumentsRedux.VSInstrumentsReduxModSystem": [
+        "StartClientSide",
+        "OnPortablePhonographHotkey",
+        "OnClientReceivedPlaySong",
+        "OnClientReceivedBandStartPacket",
+        "OnClientReceivedBandNoticePacket",
+        "TickCore",
+        "<StartClientSide>b__45_3",
+        "<StartClientSide>b__45_4"
+      ]
+    },
+    "Text": {
+      "Holds: ": "放有：",
+      "Empty": "空",
+      "Loaded: ": "已装入：",
+      "Loaded: None": "未装入蜡筒",
+      "Unknown Song": "未知曲目",
+      "Music Box - ": "八音盒 - ",
+      "<font color=\"#88cc88\">Sealed with a song.</font>": "<font color=\"#88cc88\">已封存一首曲子。</font>",
+      "<font color=\"#cccccc\">Empty. Ready to be sealed.</font>": "<font color=\"#cccccc\">空白，可以封存曲目。</font>",
+      "Phonograph Cylinder - ": "留声机蜡筒 - ",
+      "Wax Phonograph Cylinder": "留声机蜡筒",
+      "Unknown Author": "作者不详",
+      "<font color=\"#cccccc\">Author: ": "<font color=\"#cccccc\">作者：",
+      "<font color=\"#ffcc66\">Contains unsaved room recording. Can be overwritten.</font>": "<font color=\"#ffcc66\">内有尚未封存的现场录音，可被覆盖。</font>",
+      "<font color=\"#cccccc\">Use a Phonograph to seal permanently.</font>": "<font color=\"#cccccc\">可用留声机永久封存录音。</font>",
+      "<font color=\"#cccccc\">Blank. Can record live music using a Phonograph.</font>": "<font color=\"#cccccc\">空白蜡筒，可用留声机录制现场演奏。</font>",
+      "Sheet Music (": "乐谱（",
+      ") - ": "） - ",
+      "Blank Sheet Music": "空白乐谱",
+      "<font color=\"#88cc88\">Right-click to download ": "<font color=\"#88cc88\">右击下载 ",
+      " file!</font>": " 文件！</font>",
+      "<font color=\"#cccccc\">Consumes 1 sheet music.</font>": "<font color=\"#cccccc\">消耗 1 张乐谱。</font>",
+      "<font color=\"#cccccc\">Place on a Music Lectern to transcribe.</font>": "<font color=\"#cccccc\">放到乐谱台上即可抄谱。</font>",
+      "Music Lectern": "乐谱台",
+      "Place Parchment:": "放入羊皮纸：",
+      "Insert blank parchment to begin transcribing.": "放入空白羊皮纸，开始抄谱。",
+      "This is already transcribed. Please remove.": "这张乐谱已抄好，请取出。",
+      "Invalid item. Insert blank parchment to transcribe.": "物品不符。请放入空白羊皮纸抄谱。",
+      "Search": "搜索",
+      "Transcribe: ": "抄写：",
+      "Cannot transcribe: slot must contain blank parchment.": "无法抄谱，请先在槽位中放入空白羊皮纸。",
+      "Cannot transcribe: MIDI file is too large (exceeds 30KB limit).": "无法抄谱，MIDI 文件超过 30 KB 的大小限制。",
+      "Transcribing '": "正在将《",
+      "' onto parchment...": "》抄到羊皮纸上……",
+      "Admin Music Ward": "音乐静音区管理",
+      "Mute Radius (blocks):": "静音半径（格）：",
+      "Save": "保存",
+      "Freestyle Play": "自由演奏",
+      "Select Instrument Layout Mode:": "选择演奏键位布局：",
+      "Back": "返回",
+      "Virtual MIDI Keyboard": "虚拟 MIDI 键盘",
+      "Diatonic Number Row": "数字键自然音阶",
+      "4-Octave Diatonic Grid": "四个八度的自然音阶键盘",
+      "Chord Strummer": "和弦扫弦",
+      "External MIDI Device": "外接 MIDI 设备",
+      "Key: C": "调性：C",
+      "Key: C#": "调性：C#",
+      "Key: D": "调性：D",
+      "Key: D#": "调性：D#",
+      "Key: E": "调性：E",
+      "Key: F": "调性：F",
+      "Key: F#": "调性：F#",
+      "Key: G": "调性：G",
+      "Key: G#": "调性：G#",
+      "Key: A": "调性：A",
+      "Key: A#": "调性：A#",
+      "Key: B": "调性：B",
+      "No MIDI Devices Found": "未找到 MIDI 设备",
+      "MIDI input is unavailable: ": "MIDI 输入不可用：",
+      "No MIDI input device is available.": "没有可用的 MIDI 输入设备。",
+      "Connected to MIDI Device: ": "已连接 MIDI 设备：",
+      "Failed to connect to MIDI device: ": "无法连接 MIDI 设备：",
+      "Mappings: Z-Slash (Lower Octave) & Q-P (Upper Octave)\nPlay like a standard piano keyboard layout.": "键位：Z 至 / 为低八度，Q 至 P 为高八度。\n按标准钢琴键盘布局演奏。",
+      "Mappings: Keys 1 through 8 (Diatonic Scale)\nHold Shift (+12 semitones), Alt (-12), Ctrl (+1 Sharp)": "键位：数字键 1 至 8 对应自然音阶。\n按住 Shift 升八度，Alt 降八度，Ctrl 升半音。",
+      "Oct: ": "八度：",
+      "Pluck\n▲": "拨弦\n▲",
+      "S.Up\n◄": "上扫\n◄",
+      "S.Dn\n►": "下扫\n►",
+      "Chop\n▼": "切音\n▼",
+      "Grid Mapping: Click buttons or press keys across 4 octaves. Use Up/Down Arrow keys to shift.": "点击按钮或按键演奏四个八度内的音符，用上下方向键移调。",
+      "Chord Strummer: Hold chord keys to ready them. Press Left/Right Arrows to Strum, Up/Down to Pluck/Chop.": "按住和弦键准备演奏。按左右方向键扫弦，上键拨弦，下键切音。",
+      "Available Hardware MIDI Inputs:": "可用的 MIDI 输入设备：",
+      "Connect": "连接",
+      "MIDI input unavailable: ": "MIDI 输入不可用：",
+      "Select a MIDI input and press Connect.\nPlay notes with your MIDI device.": "选择 MIDI 输入设备并点击“连接”。\n连接后即可用 MIDI 设备演奏。",
+      "MIDI input error: ": "MIDI 输入错误：",
+      "Root / ": "根目录 / ",
+      "Root Directory": "根目录",
+      "[ .. ] Go Back": "[ .. ] 返回上一级",
+      "[Folder] ": "[文件夹] ",
+      "Page ": "页码：",
+      " of ": " / ",
+      "Seal Music Box": "封存八音盒",
+      "Select a song and set the volume. Sealing permanently encodes the track into the music box mechanism.": "选择曲目并调整音量。封存后，曲目将永久刻入八音盒的机芯。",
+      "Filter": "筛选",
+      "Volume:": "音量：",
+      "Warning: Sealing is permanent!": "注意，封存后无法更改！",
+      "Preview": "试听",
+      "Stop Preview": "停止试听",
+      "Seal": "封存",
+      "Loop": "循环",
+      "Octave:": "八度：",
+      "Play Solo": "独奏",
+      "Play Folder": "播放文件夹",
+      "Shuffle": "随机播放",
+      "Stop": "停止",
+      "Reload": "重新加载",
+      "Open Folder": "打开文件夹",
+      "Ready": "准备就绪",
+      "Start Band": "开始合奏",
+      "Unsaved Recording": "未封存的录音",
+      "Loop Cylinder": "循环播放蜡筒",
+      "Start Room Mic": "开始现场录音",
+      "Stop Room Mic": "停止现场录音",
+      "Unsealed Recording: ": "未封存的录音：",
+      "Play Preview": "试听录音",
+      "Seal Cylinder": "封存蜡筒",
+      "Blank Wax Cylinder Loaded": "已装入空白蜡筒",
+      "Sealed Cylinder: ": "已封存的蜡筒：",
+      "Play Cylinder": "播放蜡筒",
+      "Stop Playing": "停止播放",
+      "Insert an Instrument or Wax Cylinder into the slot.": "请在槽位中放入乐器或蜡筒。",
+      "Band Name": "乐队名称",
+      "Cylinder Name": "蜡筒名称",
+      "Portable Phonograph": "便携留声机",
+      "Unsealed Recording:": "未封存的录音：",
+      "Sealed Cylinder:": "已封存的蜡筒：",
+      "Songbook Library": "曲库",
+      "Freestyle": "自由演奏",
+      "Consume Sheet Music": "消耗乐谱",
+      "Download ": "下载 ",
+      " '": " 曲目《",
+      "' and consume this item?": "》并消耗这张乐谱？",
+      "Yes": "是",
+      "No": "否",
+      "Now playing: ": "正在播放：",
+      "Listening to: ": "正在收听：",
+      "Playlist playing: ": "正在播放列表：",
+      "Music Box playing: ": "八音盒正在播放：",
+      "Listening to Music Box: ": "正在收听八音盒：",
+      "Previewing: ": "正在试听：",
+      "Previewing privately: ": "仅自己试听：",
+      "Phonograph finished playing: ": "留声机播放完毕：",
+      "Phonograph playing: ": "留声机正在播放：",
+      "Phonograph playing cylinder: ": "留声机正在播放蜡筒：",
+      "Listening to cylinder: ": "正在收听蜡筒：",
+      "You need an unsealed cylinder to record!": "需要未封存的蜡筒才能录音！",
+      "Room Recording Started! Play your instruments!": "现场录音已开始，请演奏！",
+      "Saved ": "已将 ",
+      " notes to cylinder!": " 个音符录入蜡筒！",
+      "Recording stopped. No notes were heard.": "录音已停止，未检测到演奏。",
+      "Cylinder permanently sealed!": "蜡筒已永久封存！",
+      "Phonograph stopped.": "留声机已停止播放。",
+      "Phonograph playlist: ": "留声机播放列表：",
+      "Stopped playing (Instrument removed).": "已移除乐器，播放停止。",
+      "Stopped playing (Portable Phonograph removed).": "已移除便携留声机，播放停止。",
+      "Finished playing cylinder: ": "蜡筒播放完毕：",
+      "Downloaded '": "已将《",
+      "' to your local songs folder!": "》下载到本地曲目文件夹！",
+      "Open Portable Phonograph": "打开便携留声机",
+      "VS Instruments Client Settings": "乐器客户端设置",
+      "Toggle extreme 3D panning for your own instrument": "开关自己演奏时的强烈三维声像效果",
+      "Toggle forcing ALL instrument music to 2D stereo": "开关所有乐器强制双声道立体声",
+      "You must have a Portable Phonograph equipped in your character slots to use this.": "请先在角色装备栏中装备便携留声机。",
+      "No notes in the selected MIDI tracks.": "选中的 MIDI 音轨中没有音符。",
+      "Could not play MIDI: ": "无法播放 MIDI：",
+      "<font color=\"#88cc88\">[Band ": "<font color=\"#88cc88\">[乐队 ",
+      " counts in... 1, 2, 3, 4!</font>": " 正在数拍……一、二、三、四！</font>",
+      "Playback stopped (Headphones changed).": "已更换耳机，播放停止。",
+      "Stopped playing (Instrument unequipped).": "已卸下乐器，播放停止。",
+      "Finished playing: ": "播放完毕：",
+      "3D Panning for your own instrument is now ": "自己演奏时的三维声像效果已",
+      "ENABLED": "启用",
+      "DISABLED": "关闭",
+      "Client config not found.": "未找到客户端配置。",
+      "Force all music to 2D is now ": "强制所有音乐使用双声道立体声的选项已"
+    },
+    "Display": {
+      "is ready!": "已就绪！",
+      "stopped playing.": "已停止播放。",
+      "stopped the phonograph.": "已停止留声机。",
+      "phonograph finished the cylinder.": "留声机已播完蜡筒。",
+      "Stopped playing.": "已停止播放。",
+      "Loading Recording...": "正在加载录音……",
+      "Unknown Recording": "未知录音"
+    }
+  },
+  "vsroofing": {
+    "Version": "2.1.2",
+    "Keys": {
+      "game:invalid-frame": "坡度对于屋顶材料来说太陡。"
+    }
+  },
+  "vsscpmod": {
+    "Version": "1.0.24",
+    "Methods": {
+      "SeraphCivilizationPatches.RknCraftingCompatibility": [
+        "SafeUnfinishedInfoPrefix",
+        "SafeUnfinishedNamePrefix"
+      ]
+    },
+    "Text": {
+      "Used tools: unavailable (": "无法获取已用工具 (",
+      "Unfinished craft (missing output)": "未完成的制品（缺少产物）"
+    }
+  },
+  "yangtransport": {
+    "Version": "1.0.5",
+    "Keys": {
+      "yangtransport:block-steamengine-standard-north": "蒸汽机",
+      "Temperature: {0:0}°C": "当前温度：{0:0}°C",
+      "Target Temperature: {0:0}°C": "目标温度：{0:0}°C",
+      "Red Line Temperature: {0:0}°C": "温度红线：{0:0}°C",
+      "yangtransport:enginecart-title": "牵引机车",
+      "yangtransport:conductorlocust-ui-stub": "列车长蝗虫的时刻表界面尚未开放。",
+      "creature-yangtransport:minecart-selectionbox-storage": "平板载货平台"
+    }
+  }
+}
