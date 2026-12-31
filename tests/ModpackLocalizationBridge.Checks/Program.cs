@@ -19,6 +19,14 @@ AssemblyLoadContext.Default.Resolving += (_, name) =>
     }
     return null;
 };
+if (args is [_, _, "--astraterra", var astronomy])
+{
+    var file = Path.Combine(root, "projects/assets/astraterra/0.16.1/astraterra/lang/zh-cn.json");
+    var entries = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(file))!;
+    SetChinese(entries.ToDictionary(p => p.Key.Contains(':') ? p.Key : "astraterra:" + p.Key, p => p.Value));
+    AstraTerraChecks.Run(AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(astronomy)));
+    return;
+}
 if (args is [_, _, "--modularbeds", var beds, var arl])
 {
     AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(arl));

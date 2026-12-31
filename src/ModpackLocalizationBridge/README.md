@@ -23,3 +23,13 @@ dotnet run --project tests/ModpackLocalizationBridge.Checks -c Release -p:Vintag
 ```powershell
 dotnet run --project tests/ModpackLocalizationBridge.Checks -c Release -p:VintageStoryDir="<游戏目录>" -- "<游戏目录>" "<仓库目录>" --modularbeds "<ModularBeds.dll 路径>" "<AttributeRenderingLibrary.dll 路径>"
 ```
+
+## AstraTerra 0.16.1
+
+物品、方块、快捷键和九篇手册使用模组的语言键。[AstraTerraLocalization](../LanguagePackBootstrap/AstraTerraLocalization.cs) 从 [runtime-zh-cn.json](../../projects/assets/astraterra/0.16.1/astraterra/runtime-zh-cn.json) 读取仪器界面、星表名称、图册和命令回执的译文。客户端在只读窗口分页前翻译日志副本，存档与命令参数保留原值。
+
+原模组的星座、游星命名窗口调用返回布尔值的 SetValue 接口。游戏 1.22.8 的对应接口返回 void，适配会跳过这两个窗口。在 1.23.0-pre.5 上可同时检查两个窗口的适配。
+
+```powershell
+dotnet run --project tests/ModpackLocalizationBridge.Checks -c Release -p:VintageStoryDir="<游戏目录>" -- "<游戏目录>" "<仓库目录>" --astraterra "<AstraTerra.dll 路径>"
+```
