@@ -1,3 +1,5 @@
+using Vintagestory.API.Common;
+
 namespace VscnLanguagePackUpdater;
 
 public sealed class UpdaterConfig
@@ -7,6 +9,8 @@ public sealed class UpdaterConfig
     public int CheckDelayMilliseconds { get; set; } = 3000;
 
     public int HttpTimeoutSeconds { get; set; } = 30;
+
+    public int ServerStartupTimeoutSeconds { get; set; } = 45;
 
     public bool NotifyWhenUpToDate { get; set; }
 
@@ -20,10 +24,29 @@ public sealed class UpdaterConfig
 
     public string AssetFileSuffix { get; set; } = UpdaterConstants.LanguagePackAssetSuffix;
 
+    internal static UpdaterConfig? Load(ICoreAPI api)
+    {
+        try
+        {
+            UpdaterConfig config;
+            try { config = api.LoadModConfig<UpdaterConfig>(UpdaterConstants.ConfigFileName) ?? new(); }
+            catch when (api.Side == EnumAppSide.Client) { config = new(); }
+            config.Normalize();
+            api.StoreModConfig(config, UpdaterConstants.ConfigFileName);
+            return config;
+        }
+        catch (Exception ex)
+        {
+            api.Logger.Warning("[VSCN] 无法读写更新配置 {0}，本次跳过检查：{1}", UpdaterConstants.ConfigFileName, ex.Message);
+            return null;
+        }
+    }
+
     public void Normalize()
     {
         CheckDelayMilliseconds = Math.Max(0, CheckDelayMilliseconds);
         HttpTimeoutSeconds = Math.Max(5, HttpTimeoutSeconds);
+        ServerStartupTimeoutSeconds = Math.Clamp(ServerStartupTimeoutSeconds, 5, 600);
         var templates = (GithubUrlTemplates ?? []).Select(template => template?.Trim())
             .OfType<string>().Where(template => template.Length > 0)
             .Except(["https://gh.llkk.cc/{url}", "https://ghfast.top/{url}", "https://gh-proxy.com/{url}"],

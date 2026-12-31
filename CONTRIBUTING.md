@@ -17,6 +17,7 @@ projects/game/<game-version>/assets/game/lang/en.json
 projects/translation-terminology/<language>/*.json
 projects/dictionaries/vs-wiki/zh-cn.dictionary.json
 src/Packer
+src/ServerStartup
 src/Updater
 tests/Packer.Tests
 ```
@@ -31,6 +32,7 @@ tests/Packer.Tests
 - `projects/translation-terminology/<language>/*.json` 是按主题拆分的译名标准化术语表，用于 Weblate 术语协作。
 - `projects/dictionaries/vs-wiki/zh-cn.dictionary.json` 是从 Vintage Story Wiki 抽取的来源字典，供生成或校对术语表时参考。
 - `src/Updater` 是客户端和独立服务器均可安装的代码模组 `vscnlangpackupdater`，游戏内名称为“中文社区汉化包更新器”，用于从 GitHub Releases 检查并下载最新版中文社区汉化包。
+- `src/ServerStartup` 是独立服务器的启动钩子，复用更新器的下载和安装逻辑，在扫描模组前更新两个 ZIP。接入步骤见[开服前更新](src/Updater/README.md#开服前更新)。
 
 可选地，你也可以在同目录保留源语言文件，例如：
 
@@ -238,12 +240,14 @@ dotnet run --project src/Packer -- describe-release --config config/packer/defau
 
 ```powershell
 dotnet build src/Updater/Updater.csproj -c Release
+dotnet build src/ServerStartup/ServerStartup.csproj -c Release -o build/server-startup
 ```
 
-构建产物位于：
+更新器模组和启动钩子的输出路径分别为
 
 ```text
 src/Updater/bin/Release/mod/
+build/server-startup/VscnServerStartup.dll
 ```
 
 ## 运行测试
@@ -267,4 +271,4 @@ Release 通过 `.github/workflows/release.yml` 手动触发。`game_version` 默
 
 ZIP 内的 `README.md` 使用同一份变更说明。Release 说明只列出本次发生变更的译文。模组库最新版本检测由独立工作流生成，不影响 Release 说明。
 
-构建产物为 `中文社区汉化包-<version>.zip` 和 `中文社区汉化包更新器-<version>.zip`。GitHub 发布页用这两个中文名显示附件，下载链接分别使用 `vscnlangpack-<version>.zip` 和 `vscnlangpackupdater-<version>.zip`，避免 GitHub 规范化文件名后重名。
+构建产物为 `中文社区汉化包-<version>.zip`、`中文社区汉化包更新器-<version>.zip` 和独立附件 `VscnServerStartup.dll`。GitHub 发布页用两个中文名显示 ZIP 附件，下载链接分别使用 `vscnlangpack-<version>.zip` 和 `vscnlangpackupdater-<version>.zip`，避免 GitHub 规范化文件名后重名。

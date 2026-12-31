@@ -2,7 +2,7 @@
 
 `vscnlangpackupdater` 会在游戏客户端启动后从 GitHub Releases 检查并下载最新版中文社区汉化包（`vscnlangpack`）。汉化包也会从同一发布页补装或更新这个更新器。
 
-独立服务器的 `Mods` 目录装入任一支持服务端的 ZIP 后，每次启动都会在后台检查汉化包和更新器。两者同时启用时由更新器统一检查。服务器会跳过仅支持客户端的旧发布包，在 `Logs/server-main.log` 中用 `[VSCN]` 记录当前版本和安装结果。启动检查时游戏已经加载了模组，新包在下次开服时生效。单人游戏由客户端检查一次。
+独立服务器可配置开服前更新，在扫描模组之前装好两个 ZIP，本次开服即可使用新版。只安装任一支持服务端的 ZIP 时，服务器会在开服后后台检查，升级在下次开服时生效。服务器会跳过仅支持客户端的发布包。单人游戏由客户端检查一次。
 
 两个模组均设置 `side: universal`、`requiredOnClient: false` 和 `requiredOnServer: false`，允许客户端或服务器单独安装。独立服务器加载后将它们标为服务端本地模组，玩家可以使用不同版本的汉化包。
 
@@ -10,12 +10,43 @@
 
 安装时按加载器报告的来源路径和包内 `modinfo.json` 识别模组 ID 和版本，支持改名的 ZIP 和自定义模组目录。新装写入当前数据目录的 `Mods`，升级则先在原目录校验并安装新包，然后清理同 ID 的旧包。解包目录移入搜索目录旁的 `VscnModBackups`。客户端会提示重启。只装了旧版纯内容汉化包时，首次需手动换入新版汉化包或新版更新器。
 
+## 开服前更新
+
+从 GitHub Releases 下载 `VscnServerStartup.dll`，放到服务器程序目录，与 `VintagestoryServer.dll` 同级。两个模组 ZIP 放在原来的模组目录。将下面的环境变量写入开服脚本或服务面板的进程环境，保留原来的启动参数。已经运行的服务器会在下一次正常开服时启用此配置。
+
+Windows 批处理文件与服务器程序放在同一目录时，可这样启动。
+
+```bat
+@echo off
+setlocal
+set "DOTNET_STARTUP_HOOKS=%~dp0VscnServerStartup.dll"
+"%~dp0VintagestoryServer.exe" %*
+```
+
+在服务器程序目录中使用 PowerShell 时，可这样启动。
+
+```powershell
+$env:DOTNET_STARTUP_HOOKS = (Resolve-Path .\VscnServerStartup.dll).Path
+.\VintagestoryServer.exe
+```
+
+Linux 在服务器程序目录中运行以下命令。
+
+```sh
+DOTNET_STARTUP_HOOKS="$PWD/VscnServerStartup.dll" dotnet VintagestoryServer.dll
+```
+
+服务面板中请填写 DLL 的绝对路径。已有其他启动钩子时，将路径追加到原值，Windows 用 `;` 分隔，Linux 用 `:` 分隔。移除 DLL 前先从启动配置中移除该路径。
+
+启动钩子读取服务器实际使用的模组目录，包括 `--dataPath`、`ModPaths` 和 `--addModPath`。缺少的包优先安装到数据目录的 `Mods`。自定义搜索路径排除了该目录时，安装到首个自定义模组目录。更新失败或超时后服务器继续加载本地模组。查看 `Logs/server-main.log` 中的 `[VSCN] 本次启动已加载` 可确认实际版本。完成开服前检查后，两个模组都会跳过后台检查。
+
 ## 构建
 
 将 `VINTAGE_STORY` 设置为包含 `VintagestoryAPI.dll` 的 Vintage Story 安装目录，然后运行。面向 Vintage Story 1.22.x 的代码模组目前需要 .NET 10 SDK。
 
 ```powershell
 dotnet build src/Updater/Updater.csproj -c Release
+dotnet build src/ServerStartup/ServerStartup.csproj -c Release -o build/server-startup
 ```
 
 模组文件会复制到：
@@ -24,17 +55,18 @@ dotnet build src/Updater/Updater.csproj -c Release
 src/Updater/bin/Release/mod/
 ```
 
-发布更新器时，将该 `mod` 目录中的内容打包为 `中文社区汉化包更新器-<版本>.zip`。
+发布更新器时，将该 `mod` 目录中的内容打包为 `中文社区汉化包更新器-<版本>.zip`，并单独上传 `build/server-startup/VscnServerStartup.dll`。
 
 ## 配置
 
-客户端和独立服务器首次启动时各自在数据目录写入 `ModConfig/vscnlangpackupdater.json`。将 `enabled` 设为 `false` 可关闭本机更新。默认延迟 3 秒检查，可通过 `checkDelayMilliseconds` 调整。
+客户端和独立服务器首次启动时各自在数据目录写入 `ModConfig/vscnlangpackupdater.json`。将 `enabled` 设为 `false` 可关闭本机更新。后台检查默认延迟 3 秒，可通过 `checkDelayMilliseconds` 调整。开服前更新会立即开始，两个包共用 `serverStartupTimeoutSeconds` 指定的网络等待时间，默认 45 秒，可设为 5 到 600 秒。
 
 ```json
 {
   "enabled": true,
   "checkDelayMilliseconds": 3000,
   "httpTimeoutSeconds": 30,
+  "serverStartupTimeoutSeconds": 45,
   "notifyWhenUpToDate": false,
   "notifyOnFailure": true,
   "deleteOldPackages": true,

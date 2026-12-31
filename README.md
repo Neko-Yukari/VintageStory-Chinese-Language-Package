@@ -40,7 +40,9 @@
 
 ### 独立服务器
 
-将支持服务端的汉化包或更新器 ZIP 放入服务器数据目录的 `Mods`。每次开服后，服务器会在后台检查两个模组，补装缺失的包并升级旧版。可在 `Logs/server-main.log` 中搜索 `[VSCN]` 查看当前版本和安装结果。**新版本在下次启动服务器时生效。** 在服务器的 `ModConfig/vscnlangpackupdater.json` 中将 `enabled` 设为 `false` 可关闭检查。
+要让新版在**本次开服直接生效**，从 GitHub Releases 下载 `VscnServerStartup.dll`，放在 `VintagestoryServer.dll` 旁，并在开服脚本中为服务器进程设置 `DOTNET_STARTUP_HOOKS`。服务器会先检查、校验和安装汉化包与更新器，再扫描模组。已有的两个 ZIP 可继续放在原目录。配置示例见[开服前更新](src/Updater/README.md#开服前更新)。
+
+在 `Logs/server-main.log` 中搜索 `[VSCN] 本次启动已加载` 可核对实际版本。只安装 ZIP 时，服务器在开服后后台检查，新包在下次启动时生效。将服务器数据目录 `ModConfig/vscnlangpackupdater.json` 中的 `enabled` 设为 `false` 可关闭更新。
 
 客户端和服务器各自管理本地安装。玩家可以带着汉化包加入未安装它的服务器，也可以用原版客户端加入已安装汉化包的服务器。玩家界面的汉化由本地客户端提供。
 

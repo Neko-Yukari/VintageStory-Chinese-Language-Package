@@ -28,25 +28,46 @@ internal sealed class GitHubReleaseClient : IDisposable
         httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(UpdaterConstants.UserAgent);
     }
 
-    public Task<GitHubRelease> GetLatestReleaseAsync(ManagedMod target, CancellationToken token)
+    public async Task<GitHubRelease> GetLatestReleaseAsync(ManagedMod target, CancellationToken token)
+        => (await GetLatestReleasesAsync([target], token)).Single();
+
+    public Task<List<GitHubRelease>> GetLatestReleasesAsync(IReadOnlyList<ManagedMod> targets, CancellationToken token)
     {
         var urls = config.CreateGithubUrls(UpdaterConstants.LatestReleaseApi, UpdaterConstants.LatestReleasePage)
             .Append(UpdaterConstants.StudioLatestRelease);
-        return TryChannelsAsync(urls, url => ReadReleaseAsync(url, target, token), token);
+        return TryChannelsAsync(urls, url => ReadReleasesAsync(url, targets, token), token);
     }
 
-    private Task<GitHubRelease> ReadReleaseAsync(Uri url, ManagedMod target, CancellationToken token)
+    private Task<List<GitHubRelease>> ReadReleasesAsync(Uri url, IReadOnlyList<ManagedMod> targets, CancellationToken token)
     {
-        var operation = $"查询 {target.Id} 版本";
-        return ReadResponseAsync(url, operation, async (response, finalUrl) =>
+        var operation = $"查询 {string.Join(", ", targets.Select(target => target.Id))} 版本";
+        return ReadResponseAsync<List<GitHubRelease>>(url, operation, async (response, finalUrl) =>
         {
             using var buffer = new MemoryStream();
             await CopyResponseAsync(response, finalUrl, buffer, MaxMetadataBytes, operation, token);
             buffer.Position = 0;
             using var json = JsonDocument.Parse(buffer);
-            var release = GitHubRelease.FromApi(json.RootElement, target);
-            return UpdaterConstants.IsProxy(url) ? release with { Sha256 = null } : release;
-        }, token, next => GitHubRelease.TryFromTagPage(next, target));
+            var releases = new List<GitHubRelease>();
+            foreach (var target in targets)
+            {
+                try
+                {
+                    var release = GitHubRelease.FromApi(json.RootElement, target);
+                    releases.Add(UpdaterConstants.IsProxy(url) ? release with { Sha256 = null } : release);
+                }
+                catch (InvalidDataException ex) when (targets.Count > 1)
+                {
+                    // A missing or malformed companion asset must not block the other ZIP.
+                    warn?.Invoke(ex.Message);
+                }
+            }
+            if (releases.Count == 0) throw new InvalidDataException("发布中没有可用的模组附件。");
+            return releases;
+        }, token, next =>
+        {
+            var releases = targets.Select(target => GitHubRelease.TryFromTagPage(next, target)).OfType<GitHubRelease>().ToList();
+            return releases.Count == 0 ? null : releases;
+        });
     }
 
     public async Task<Uri> DownloadPackageAsync(GitHubRelease release, string path, CancellationToken token)
@@ -59,7 +80,7 @@ internal sealed class GitHubReleaseClient : IDisposable
             {
                 try
                 {
-                    var verified = await ReadReleaseAsync(publisher, release.Mod, token);
+                    var verified = (await ReadReleasesAsync(publisher, [release.Mod], token)).Single();
                     if (verified.DownloadUri != release.DownloadUri || verified.Sha256 is null) continue;
                     release = verified;
                     break;

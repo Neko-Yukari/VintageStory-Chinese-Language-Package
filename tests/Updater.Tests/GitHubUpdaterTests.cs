@@ -216,6 +216,84 @@ public sealed class GitHubUpdaterTests
         else await Assert.ThrowsAsync<InvalidOperationException>(() => client.DownloadPackageAsync(release, path, default));
     }
 
+    [Fact]
+    public async Task StartupUsesOneReleaseForBothPackagesBeforeReturningToTheLoader()
+    {
+        using var mods = new ModsDirectory();
+        var root = Directory.CreateDirectory(Path.Combine(GamePaths.DataPath, "custom")).FullName;
+        File.WriteAllBytes(Path.Combine(root, "renamed.zip"), MakePack("1.0.0"));
+        var messages = new System.Collections.Concurrent.ConcurrentBag<string>();
+        var requests = new System.Collections.Concurrent.ConcurrentBag<Uri>();
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(uri =>
+        {
+            requests.Add(uri);
+            if (uri == UpdaterConstants.LatestReleaseApi) return new HttpResponseMessage { Content = new StringContent(Metadata) };
+            var target = ServerUpdates.Targets.Single(mod => ReleaseFor(mod).DownloadUri == uri);
+            return Bytes(MakePack("26.11.10", target));
+        }));
+
+        await ServerUpdates.RunAsync(client, Direct, [root], new HashSet<string>(), messages.Add, Assert.Fail, default);
+
+        Assert.Equal(3, requests.Count);
+        Assert.Equal(2, Directory.GetFiles(root).Length);
+        Assert.Empty(Directory.GetFiles(GamePaths.DataPathMods));
+        foreach (var target in ServerUpdates.Targets)
+        {
+            var installed = Assert.Single(InstalledPackage.Find(target, [root]));
+            Assert.Equal("26.11.10", installed.Version.ToString());
+            Assert.Contains(messages, message => message.Contains(target.Name + " 26.11.10 已安装，本次启动"));
+        }
+    }
+
+    [Theory]
+    [InlineData("vscnlangpack")]
+    [InlineData("vscnlangpack@1.0.0")]
+    [InlineData("vscnlangpack@26.11.10")]
+    [InlineData(null)]
+    public async Task StartupPreservesDisabledOrFailedPackageAndStillUpdatesCompanion(string? disabled)
+    {
+        using var mods = new ModsDirectory();
+        var previous = Path.Combine(GamePaths.DataPathMods, "old.zip");
+        var oldBytes = MakePack("1.0.0");
+        File.WriteAllBytes(previous, oldBytes);
+        var warnings = new List<string>();
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(uri =>
+        {
+            if (uri == UpdaterConstants.LatestReleaseApi) return new HttpResponseMessage { Content = new StringContent(Metadata) };
+            if (uri == ReleaseFor(ManagedMod.Updater).DownloadUri) return Bytes(MakePack("26.11.10", ManagedMod.Updater));
+            return Bytes([1, 2, 3]);
+        }));
+        var disabledMods = new HashSet<string>();
+        if (disabled is not null) disabledMods.Add(disabled);
+        await ServerUpdates.RunAsync(client, Direct, [GamePaths.DataPathMods], disabledMods, _ => { }, warnings.Add, default);
+
+        Assert.Equal(oldBytes, File.ReadAllBytes(previous));
+        Assert.Equal(disabled is null, warnings.Count > 0);
+        Assert.Single(InstalledPackage.Find(ManagedMod.Updater, [GamePaths.DataPathMods]));
+        Assert.Empty(Directory.GetFiles(GamePaths.DataPathMods, "*.download"));
+    }
+
+    [Fact]
+    public async Task StartupSkipsNetworkWhenDisabledAndHonorsCancellationBeforeInstall()
+    {
+        using var mods = new ModsDirectory();
+        using var stop = new CancellationTokenSource();
+        var calls = 0;
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(uri =>
+        {
+            calls++;
+            if (uri == UpdaterConstants.LatestReleaseApi) return new HttpResponseMessage { Content = new StringContent(Metadata) };
+            stop.Cancel();
+            return Bytes(MakePack("26.11.10"));
+        }));
+        var disabled = new HashSet<string> { ManagedMod.Updater.Id };
+        await ServerUpdates.RunAsync(client, new() { Enabled = false }, [GamePaths.DataPathMods], disabled, Assert.Fail, Assert.Fail, default);
+        Assert.Equal(0, calls);
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => ServerUpdates.RunAsync(client, Direct,
+            [GamePaths.DataPathMods], disabled, _ => { }, Assert.Fail, stop.Token));
+        Assert.Empty(Directory.GetFiles(GamePaths.DataPathMods));
+    }
+
     [Theory]
     [InlineData(false, false)]
     [InlineData(true, false)]
@@ -236,8 +314,8 @@ public sealed class GitHubUpdaterTests
         File.WriteAllBytes(unrelated, MakePack("0.0.1", other));
         var release = ReleaseFor(target);
         using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => Bytes(MakePack("26.11.10", target))));
-        var status = await CompanionUpdateModSystem.UpdatePackageAsync(client, release, config, [GamePaths.DataPathMods],
-            previous, InstalledPackage.TryRead(previous, target)!.Version, Assert.Fail, default, server);
+        var status = await PackageUpdate.ApplyAsync(client, release, config, [GamePaths.DataPathMods],
+            previous, InstalledPackage.TryRead(previous, target)!.Version, Assert.Fail, default, server ? UpdateMode.RunningServer : UpdateMode.Client);
         Assert.Contains(server ? "下次启动服务器时生效" : "请重启游戏生效", status);
         Assert.False(File.Exists(previous));
         Assert.True(File.Exists(unrelated));
@@ -257,8 +335,8 @@ public sealed class GitHubUpdaterTests
         var payload = MakePack("26.11.10", target, side: "Client");
         using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => Bytes(payload)));
 
-        var status = await CompanionUpdateModSystem.UpdatePackageAsync(client, ReleaseFor(target), new(), [GamePaths.DataPathMods],
-            previous, InstalledPackage.TryRead(previous, target)!.Version, Assert.Fail, default, server: true);
+        var status = await PackageUpdate.ApplyAsync(client, ReleaseFor(target), new(), [GamePaths.DataPathMods],
+            previous, InstalledPackage.TryRead(previous, target)!.Version, Assert.Fail, default, UpdateMode.RunningServer);
 
         Assert.Contains("仅支持客户端", status);
         Assert.Equal(previous, Assert.Single(Directory.EnumerateFiles(GamePaths.DataPathMods)));
@@ -274,7 +352,7 @@ public sealed class GitHubUpdaterTests
         var target = installUpdater ? ManagedMod.Updater : ManagedMod.LanguagePack;
         var release = ReleaseFor(target);
         using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => Bytes(MakePack("26.11.10", target))));
-        await CompanionUpdateModSystem.UpdatePackageAsync(client, release, new(), [GamePaths.DataPathMods], null, null, Assert.Fail, default);
+        await PackageUpdate.ApplyAsync(client, release, new(), [GamePaths.DataPathMods], null, null, Assert.Fail, default);
         var installed = Assert.Single(InstalledPackage.Find(target, [GamePaths.DataPathMods]));
         Assert.Equal(fileName, Path.GetFileName(installed.Path));
         Assert.Equal("26.11.10", installed.Version.ToString());
@@ -308,7 +386,7 @@ public sealed class GitHubUpdaterTests
         if (collision) File.WriteAllBytes(otherFile, MakePack("1.2.3", ManagedMod.Updater));
         var payload = collision ? MakePack("26.11.10") : MakePack("26.11.10", ManagedMod.Updater);
         using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => Bytes(payload)));
-        var error = await Record.ExceptionAsync(() => CompanionUpdateModSystem.UpdatePackageAsync(client, release, new(),
+        var error = await Record.ExceptionAsync(() => PackageUpdate.ApplyAsync(client, release, new(),
             [GamePaths.DataPathMods], oldFile, InstalledPackage.TryRead(oldFile, target)!.Version, Assert.Fail, default));
         Assert.NotNull(error);
         Assert.Equal(oldBytes, File.ReadAllBytes(oldFile));
@@ -327,7 +405,7 @@ public sealed class GitHubUpdaterTests
         File.WriteAllBytes(pending, MakePack("26.11.11"));
         var release = ReleaseFor(target);
         using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => throw new Exception("Unexpected download")));
-        var status = await CompanionUpdateModSystem.UpdatePackageAsync(client, release, new(), [GamePaths.DataPathMods],
+        var status = await PackageUpdate.ApplyAsync(client, release, new(), [GamePaths.DataPathMods],
             old, InstalledPackage.TryRead(old, target)!.Version, Assert.Fail, default);
         Assert.Contains("26.11.11", status);
         Assert.True(File.Exists(pending));

@@ -27,5 +27,6 @@ internal static class UpdaterConstants
          uri == StudioLatestRelease || (allowProxies && IsProxy(uri)));
 
     public const string ConfigFileName = "vscnlangpackupdater.json";
+    public const string ServerStartupSwitch = "VSCN.ServerUpdatesHandled";
     public const string UserAgent = "vscnlangpackupdater/0.1.0";
 }
