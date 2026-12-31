@@ -30,7 +30,7 @@ tests/Packer.Tests
 - `projects/game` 存放游戏本体翻译；它与模组翻译分开管理，不参与模组数量统计。
 - `projects/translation-terminology/<language>/*.json` 是按主题拆分的译名标准化术语表，用于 Weblate 术语协作。
 - `projects/dictionaries/vs-wiki/zh-cn.dictionary.json` 是从 Vintage Story Wiki 抽取的来源字典，供生成或校对术语表时参考。
-- `src/Updater` 是独立的客户端代码模组 `vscnlangpackupdater`，游戏内名称为“中文社区汉化包更新器”，用于从 GitHub Releases 检查并下载最新版中文社区汉化包。
+- `src/Updater` 是客户端和独立服务器均可安装的代码模组 `vscnlangpackupdater`，游戏内名称为“中文社区汉化包更新器”，用于从 GitHub Releases 检查并下载最新版中文社区汉化包。
 
 可选地，你也可以在同目录保留源语言文件，例如：
 
@@ -213,7 +213,7 @@ build/中文社区汉化包-<version>.zip
 ```text
 modinfo.json
 modicon.png
-vscnlangpackbootstrap.dll               （检查和补装更新器）
+vscnlangpackbootstrap.dll               （客户端汉化适配和启动更新检查）
 LICENSE                                 （MIT 许可证与版权声明）
 CONTRIBUTORS.txt                        （按实际入包译文合并的贡献者名单）
 assets/vscnlangpack/config/package-record.json  （本次实际入包记录）

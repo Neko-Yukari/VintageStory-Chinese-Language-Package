@@ -107,10 +107,10 @@ public sealed class PackerTests
         using var modInfoDocument = JsonDocument.Parse(await modInfoReader.ReadToEndAsync());
         var root = modInfoDocument.RootElement;
         Assert.Equal("code", root.GetProperty("type").GetString());
-        Assert.Equal("client", root.GetProperty("side").GetString());
+        Assert.Equal("universal", root.GetProperty("side").GetString());
         Assert.Equal("vscnlangpack", root.GetProperty("modid").GetString());
         Assert.Equal("中文社区汉化包", root.GetProperty("name").GetString());
-        Assert.True(root.GetProperty("requiredOnClient").GetBoolean());
+        Assert.False(root.GetProperty("requiredOnClient").GetBoolean());
         Assert.False(root.GetProperty("requiredOnServer").GetBoolean());
         Assert.False(root.TryGetProperty("dependencies", out _));
     }

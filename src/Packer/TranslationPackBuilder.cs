@@ -582,8 +582,8 @@ public static class TranslationPackBuilder
             Description = config.Description;
             Version = config.PackageVersion;
             Authors = config.Authors;
-            Side = "client";
-            RequiredOnClient = true;
+            Side = "universal";
+            RequiredOnClient = false;
             RequiredOnServer = false;
         }
 

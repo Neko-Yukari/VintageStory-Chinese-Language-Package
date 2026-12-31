@@ -7,7 +7,7 @@
     "VSCN-Studio"
   ],
   "version": "0.1.0",
-  "side": "client",
+  "side": "universal",
   "requiredOnClient": false,
   "requiredOnServer": false,
   "dependencies": {

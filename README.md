@@ -32,11 +32,17 @@
 
 ## 自动更新模组
 
-中文社区汉化包（`vscnlangpack`）会从本仓库的 GitHub Releases 补装或更新中文社区汉化包更新器（`vscnlangpackupdater`）。更新器也会从同一发布页补装或更新汉化包。两者都会检查最新正式版，并根据模组 ID 和版本识别已有安装，支持改过文件名的 ZIP 和自定义模组目录。
+客户端上的中文社区汉化包（`vscnlangpack`）会从本仓库的 GitHub Releases 补装或更新中文社区汉化包更新器（`vscnlangpackupdater`）。更新器也会从同一发布页补装或更新汉化包。两者都会检查最新正式版，并根据模组 ID 和版本识别已有安装，支持改过文件名的 ZIP 和自定义模组目录。
 
 缺失的模组安装到玩家的 `Mods`。已有模组在原目录下载安装，文件校验成功后清理同 ID 的旧包，再提示重启游戏。旧的解包目录会移入模组搜索目录旁的 `VscnModBackups`，保留玩家放入的额外文件。只有旧版纯内容汉化包的玩家，首次需要安装一次新版汉化包或新版更新器。
 
 默认通过九个 GitHub 加速地址依次尝试更新，最后回退到 GitHub 直连。可在 `ModConfig/vscnlangpackupdater.json` 的 `githubUrlTemplates` 中调整顺序。完整配置见[更新器说明](src/Updater/README.md)。
+
+### 独立服务器
+
+将支持服务端的汉化包或更新器 ZIP 放入服务器数据目录的 `Mods`。每次开服后，服务器会在后台检查两个模组，补装缺失的包并升级旧版。可在 `Logs/server-main.log` 中搜索 `[VSCN]` 查看当前版本和安装结果。**新版本在下次启动服务器时生效。** 在服务器的 `ModConfig/vscnlangpackupdater.json` 中将 `enabled` 设为 `false` 可关闭检查。
+
+客户端和服务器各自管理本地安装。玩家可以带着汉化包加入未安装它的服务器，也可以用原版客户端加入已安装汉化包的服务器。玩家界面的汉化由本地客户端提供。
 
 ## 参与贡献
 

@@ -6,6 +6,8 @@ namespace VscnLanguagePackUpdater;
 
 internal sealed record InstalledPackage(string Path, PackageVersion Version, DateTime? LoadedFileTime = null, long LoadedFileSize = 0)
 {
+    public bool ClientOnly { get; init; }
+
     internal const int MaxModInfoBytes = 1024 * 1024;
     internal static readonly StringComparer Paths = OperatingSystem.IsWindows()
         ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
@@ -37,17 +39,21 @@ internal sealed record InstalledPackage(string Path, PackageVersion Version, Dat
                 using var stream = info.OpenRead();
                 return ReadIdentity(path, stream, target);
             }
-            if (!path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) return null;
-            using var zip = ZipFile.OpenRead(path);
-            var entry = zip.GetEntry("modinfo.json");
-            if (entry is null || entry.Length > MaxModInfoBytes) return null;
-            using var content = entry.Open();
-            return ReadIdentity(path, content, target);
+            return path.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) ? ReadZip(path, target) : null;
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or JsonException)
         {
             return null;
         }
+    }
+
+    public static InstalledPackage? ReadZip(string path, ManagedMod target)
+    {
+        using var zip = ZipFile.OpenRead(path);
+        var entry = zip.GetEntry("modinfo.json");
+        if (entry is null || entry.Length > MaxModInfoBytes) return null;
+        using var content = entry.Open();
+        return ReadIdentity(path, content, target);
     }
 
     // A loose code mod has no ZIP manifest. Only the game loader supplies its identity and path.
@@ -66,15 +72,17 @@ internal sealed record InstalledPackage(string Path, PackageVersion Version, Dat
         using var info = JsonDocument.Parse(stream, new JsonDocumentOptions
             { AllowTrailingCommas = true, CommentHandling = JsonCommentHandling.Skip });
         if (info.RootElement.ValueKind != JsonValueKind.Object) return null;
-        string? id = null, version = null;
+        string? id = null, version = null, side = null;
         foreach (var property in info.RootElement.EnumerateObject())
         {
             if (property.Value.ValueKind != JsonValueKind.String) continue;
             if (property.Name.Equals("modid", StringComparison.OrdinalIgnoreCase)) id = property.Value.GetString();
             if (property.Name.Equals("version", StringComparison.OrdinalIgnoreCase)) version = property.Value.GetString();
+            if (property.Name.Equals("side", StringComparison.OrdinalIgnoreCase)) side = property.Value.GetString();
         }
         return target.Id.Equals(id, StringComparison.OrdinalIgnoreCase) && PackageVersion.TryParse(version, out var parsed)
-            ? new InstalledPackage(path, parsed) : null;
+            ? new InstalledPackage(path, parsed) { ClientOnly = string.Equals(side, "client", StringComparison.OrdinalIgnoreCase) }
+            : null;
     }
 
     public static void RemoveOlder(ManagedMod target, IEnumerable<InstalledPackage> packages, InstalledPackage keep, Action<string> warn)

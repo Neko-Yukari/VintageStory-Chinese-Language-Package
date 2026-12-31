@@ -5,6 +5,7 @@ using System.Text.Json;
 using Vintagestory.API.Config;
 using VscnLanguagePackUpdater;
 using Xunit;
+using EnumAppSide = Vintagestory.API.Common.EnumAppSide;
 
 namespace Updater.Tests;
 
@@ -27,6 +28,20 @@ public sealed class GitHubUpdaterTests
     {
         using var json = JsonDocument.Parse(Metadata);
         return GitHubRelease.FromApi(json.RootElement, target);
+    }
+
+    [Fact]
+    public void StandaloneUpdaterCanLoadOnEitherSideIndependently()
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "modinfo.json")));
+        var info = json.RootElement;
+        Assert.Equal(ManagedMod.Updater.Id, info.GetProperty("modid").GetString());
+        Assert.Equal("universal", info.GetProperty("side").GetString());
+        Assert.False(info.GetProperty("requiredOnServer").GetBoolean());
+        Assert.False(info.GetProperty("requiredOnClient").GetBoolean());
+        var updater = new LanguagePackUpdaterModSystem();
+        Assert.True(updater.ShouldLoad(EnumAppSide.Client));
+        Assert.True(updater.ShouldLoad(EnumAppSide.Server));
     }
 
     [Theory]
@@ -202,9 +217,11 @@ public sealed class GitHubUpdaterTests
     }
 
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task UpdatesRenamedPackagesInTheirRealDirectoryAndKeepsOtherIds(bool installUpdater)
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public async Task UpdatesRenamedPackagesInTheirRealDirectoryAndKeepsOtherIds(bool installUpdater, bool server)
     {
         using var mods = new ModsDirectory();
         var config = new UpdaterConfig { AssetFilePrefix = "VintageStory-Chinese-Language-Package-" };
@@ -219,11 +236,33 @@ public sealed class GitHubUpdaterTests
         File.WriteAllBytes(unrelated, MakePack("0.0.1", other));
         var release = ReleaseFor(target);
         using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => Bytes(MakePack("26.11.10", target))));
-        await CompanionUpdateModSystem.UpdatePackageAsync(client, release, config, [GamePaths.DataPathMods],
-            previous, InstalledPackage.TryRead(previous, target)!.Version, Assert.Fail, default);
+        var status = await CompanionUpdateModSystem.UpdatePackageAsync(client, release, config, [GamePaths.DataPathMods],
+            previous, InstalledPackage.TryRead(previous, target)!.Version, Assert.Fail, default, server);
+        Assert.Contains(server ? "下次启动服务器时生效" : "请重启游戏生效", status);
         Assert.False(File.Exists(previous));
         Assert.True(File.Exists(unrelated));
         Assert.Equal("26.11.10", InstalledPackage.TryRead(Path.Combine(custom, target.Name + "-26.11.10.zip"), target)?.Version.ToString());
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ClientOnlyReleaseCannotReplaceServerInstallation(bool installUpdater)
+    {
+        using var mods = new ModsDirectory();
+        var target = installUpdater ? ManagedMod.Updater : ManagedMod.LanguagePack;
+        var previous = Path.Combine(GamePaths.DataPathMods, "server.zip");
+        var oldBytes = MakePack("1.0.0", target);
+        File.WriteAllBytes(previous, oldBytes);
+        var payload = MakePack("26.11.10", target, side: "Client");
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => Bytes(payload)));
+
+        var status = await CompanionUpdateModSystem.UpdatePackageAsync(client, ReleaseFor(target), new(), [GamePaths.DataPathMods],
+            previous, InstalledPackage.TryRead(previous, target)!.Version, Assert.Fail, default, server: true);
+
+        Assert.Contains("仅支持客户端", status);
+        Assert.Equal(previous, Assert.Single(Directory.EnumerateFiles(GamePaths.DataPathMods)));
+        Assert.Equal(oldBytes, File.ReadAllBytes(previous));
     }
 
     [Theory]
@@ -296,7 +335,7 @@ public sealed class GitHubUpdaterTests
     }
 
     private static byte[] MakePack(string version, ManagedMod? target = null, byte assemblyByte = 1,
-        bool includePackageDocuments = false)
+        bool includePackageDocuments = false, string side = "universal")
     {
         target ??= ManagedMod.LanguagePack;
         using var stream = new MemoryStream();
@@ -306,7 +345,7 @@ public sealed class GitHubUpdaterTests
             using (var executable = zip.CreateEntry(target.AssemblyName + ".dll").Open()) executable.WriteByte(assemblyByte);
             using (var info = zip.CreateEntry("modinfo.json").Open())
             {
-                JsonSerializer.Serialize(info, new { type = "code", modid = target.Id, version });
+                JsonSerializer.Serialize(info, new { type = "code", modid = target.Id, version, side });
             }
             if (includePackageDocuments)
             {
