@@ -27,6 +27,7 @@ internal static class AstraTerraChecks
         Console.WriteLine($"AstraTerra naming dialogs patched: {supportsDialogs}");
         Equal(Lang.Get("astraterra:item-brasstelescope"), "黄铜望远镜");
         Equal(Lang.Get("game:astraterra-handbook-skydisc-title"), "天文学：天象盘");
+        CheckHandbook();
         Equal(Lang.Get("astraterra:starplate-footer", 2, 12), "第 2 幅，共 12 幅 — 滚动滚轮翻页");
         var draw = Enum.Parse(TypeOf("Client.Observation.ObservationMode"), "Draw");
         const string modes = "Client.Observation.TelescopeObservationState";
@@ -86,6 +87,25 @@ internal static class AstraTerraChecks
         Equal(Call("Astronomy.AstrolabeService", "CompassPoint", 45d), "NE");
         patcher.UnpatchAll(patcher.Id);
         Console.WriteLine("PASS: AstraTerra instruments, commands, replies, journal isolation and English fallback.");
+    }
+
+    private static void CheckHandbook()
+    {
+        // The handbook uses VTML, which leaves HTML entities such as &bull; visible to players.
+        foreach (var (page, bullets) in new[]
+        {
+            ("overview", 6), ("nightsky", 0), ("telescopes", 2), ("sextant", 0), ("skydisc", 0),
+            ("astrolabe", 4), ("constellations", 4), ("wanderingstars", 0), ("cometsandshowers", 0)
+        })
+        {
+            string key = $"game:astraterra-handbook-{page}-text";
+            var tokens = VtmlParser.Tokenize(null!, Lang.Get(key));
+            string visible = string.Concat(tokens.Select(token => token is VtmlTextToken text
+                ? text.Text : ((VtmlTagToken)token).ContentText));
+            if (visible == key || visible.Contains("&bull;") || visible.Contains('\uFFFD') ||
+                visible.Count(c => c == '•') != bullets)
+                throw new InvalidOperationException($"Invalid handbook text in {key}, expected {bullets} list markers.");
+        }
     }
 
     private static void Equal(object? actual, string expected)
