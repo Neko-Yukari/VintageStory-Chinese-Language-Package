@@ -12,12 +12,16 @@
     "label-active-results": "已启用目标",
     "label-show-entity-rays": "显示实体射线？",
     "label-show-debug": "在叠加层显示调试信息？",
+    "label-search-inside-containers": "在容器内搜索？",
     "label-scan-button": "扫描",
 
     "label-search-result-single": "{0}",
     "label-search-result-multiple": "{0}（{1} 个 ID）",
+    "label-search-result-thing-category": "{0}（{1}）",
+    "label-search-result-x-of-y": "{0} / {1}",
 
     "placeholder-search": "方块/实体名称或资源代码",
+    "placeholder-search-building-index": "正在构建搜索索引，请稍候...",
     "placeholder-range": "方块数",
 
     "savedgroups-dialog-title": "管理已保存的组",
@@ -42,6 +46,17 @@
     "label-thing": "对象",
     "label-things": "对象",
 
+    "label-overlay-collectible-distance-single": "{0} {1}（距离 {2} 个方块）",
+    "label-overlay-collectible-distance-plural": "{0} {1}（距离 {2} 个方块）",
+    "label-overlay-groundcollectible-distance-single": "{0} {1}（地面上，距离 {2} 个方块）",
+    "label-overlay-groundcollectible-distance-plural": "{0} {1}（地面上，距离 {2} 个方块）",
+    "label-overlay-entity-distance-single": "{0}（距离 {1} 个方块）",
+    "label-overlay-entity-distance-plural": "{0}（距离 {1} 个方块）",
+
     "keybind-show-overlay": "显示方块叠加层",
-    "keybind-show-selector": "显示方块选择器"
+    "keybind-show-selector": "显示方块选择器",
+
+    "invalid-config-key": "无效的配置项：{0}。有效配置项：{1}",
+    "invalid-config-value": "无效的配置值：{0}。有效值：{1}",
+    "config-reloaded": "[BlockOverlay] 已重新加载配置"
 }
