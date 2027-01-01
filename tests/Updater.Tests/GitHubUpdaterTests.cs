@@ -437,6 +437,47 @@ public sealed class GitHubUpdaterTests
     }
 
     [Fact]
+    public async Task ManualRefreshUsesInstalledZipAgainWithoutAnotherDownload()
+    {
+        using var mods = new ModsDirectory();
+        var target = ManagedMod.LanguagePack;
+        var release = ReleaseFor(target);
+        var downloads = 0;
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ =>
+        {
+            downloads++;
+            return Bytes(MakePack(release.Version.ToString()));
+        }));
+        var available = new List<InstalledPackage>();
+        for (var attempt = 0; attempt < 2; attempt++)
+        {
+            await PackageUpdate.ApplyAsync(client, release, Direct, [GamePaths.DataPathMods], null, null,
+                Assert.Fail, default, onAvailable: available.Add);
+        }
+
+        Assert.Equal(1, downloads);
+        Assert.Equal(2, available.Count);
+        var installed = Assert.Single(InstalledPackage.Find(target, [GamePaths.DataPathMods]));
+        Assert.All(available, package => Assert.Equal(installed.Path, package.Path));
+    }
+
+    [Fact]
+    public async Task ManualRefreshSkipsDisabledLocalVersionWithoutLoadingOrReplacingIt()
+    {
+        using var mods = new ModsDirectory();
+        var target = ManagedMod.LanguagePack;
+        var path = Path.Combine(GamePaths.DataPathMods, "disabled.zip");
+        File.WriteAllBytes(path, MakePack("1.0.0"));
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => throw new Exception("Unexpected download")));
+        var status = await PackageUpdate.ApplyAsync(client, ReleaseFor(target), Direct, [GamePaths.DataPathMods], null, null,
+            Assert.Fail, default, disabledMods: new HashSet<string> { target.Id + "@1.0.0" },
+            onAvailable: _ => Assert.Fail("Disabled translations must not be loaded"));
+
+        Assert.Contains("客户端配置中禁用", status);
+        Assert.True(File.Exists(path));
+    }
+
+    [Fact]
     public async Task KeepsPendingNewerVersionAndRemovesLoadedOlderZipWithoutDownloading()
     {
         using var mods = new ModsDirectory();

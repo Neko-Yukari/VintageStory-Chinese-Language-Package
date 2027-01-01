@@ -13,6 +13,7 @@ namespace VscnLanguagePackUpdater;
 internal sealed class StartupPackages : IDisposable
 {
     private const string SinglePlayerKey = "VSCN.SinglePlayerStartup";
+    internal const string ClientOriginKey = "VSCN.LanguagePackOrigin";
     internal readonly Dictionary<string, (string Path, PackageVersion? Version)> Loaded = new();
     internal readonly ConcurrentQueue<PendingPackage> Packages = new();
     internal readonly ConcurrentQueue<string> Messages = new();
@@ -112,24 +113,26 @@ internal sealed class StartupPackages : IDisposable
         }
     }
 
+    internal static DirectoryInfo ExtractAssets(string path)
+    {
+        var directory = Directory.CreateTempSubdirectory("vscn-lang-");
+        try
+        {
+            ZipFile.ExtractToDirectory(path, directory.FullName);
+            if (!Directory.Exists(Path.Combine(directory.FullName, "assets")))
+                throw new InvalidDataException("汉化包缺少 assets 目录。");
+            return directory;
+        }
+        catch
+        {
+            directory.Delete(recursive: true);
+            throw;
+        }
+    }
+
     private void LoadAssets(ICoreAPI api, PendingPackage package, string path)
     {
-        if (assets is null)
-        {
-            var directory = Directory.CreateTempSubdirectory("vscn-lang-");
-            try
-            {
-                ZipFile.ExtractToDirectory(path, directory.FullName);
-                if (!Directory.Exists(Path.Combine(directory.FullName, "assets")))
-                    throw new InvalidDataException("汉化包缺少 assets 目录。");
-                assets = directory;
-            }
-            catch
-            {
-                directory.Delete(recursive: true);
-                throw;
-            }
-        }
+        assets ??= ExtractAssets(path);
         var loader = (ModLoader)api.ModLoader;
         var origins = loader.GetContentArchives();
         var previous = loader.GetMod(package.Target.Id)?.FileName;
@@ -143,6 +146,7 @@ internal sealed class StartupPackages : IDisposable
         }
         else if (previous == name) origins[name] = origin;
         else origins.Add(name, origin);
+        if (api is ICoreClientAPI) api.ObjectCache[ClientOriginKey] = origin;
         api.Logger.Notification("[VSCN] 本次启动已加载{0} {1} 的语言资源。", package.Target.Name, package.Version);
     }
 

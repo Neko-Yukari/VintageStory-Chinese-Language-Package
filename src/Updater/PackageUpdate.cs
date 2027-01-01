@@ -22,7 +22,8 @@ internal static class PackageUpdate
 {
     internal static async Task<string?> ApplyAsync(GitHubReleaseClient client, GitHubRelease release, UpdaterConfig config,
         IReadOnlyCollection<string> searchPaths, string? loadedPath, PackageVersion? loadedVersion, Action<string> warn, CancellationToken token,
-        UpdateMode mode = UpdateMode.Client, ISet<string>? disabledMods = null, ConcurrentQueue<PendingPackage>? stagedPackages = null)
+        UpdateMode mode = UpdateMode.Client, ISet<string>? disabledMods = null, ConcurrentQueue<PendingPackage>? stagedPackages = null,
+        Action<InstalledPackage>? onAvailable = null)
     {
         var target = release.Mod;
         var server = mode != UpdateMode.Client;
@@ -37,7 +38,7 @@ internal static class PackageUpdate
         if (disabledMods is not null && (disabledMods.Contains(target.Id) ||
             disabledMods.Contains($"{target.Id}@{release.Version}") ||
             (packages.Count > 0 && disabledMods.Contains($"{target.Id}@{packages[0].Version}"))))
-            return $"{target.Name}已在服务器配置中禁用，跳过更新。";
+            return $"{target.Name}已在{(server ? "服务器" : "客户端")}配置中禁用，跳过更新。";
         if (InstalledPackage.FromLoadedFile(loadedPath, loadedVersion) is { } loose) packages.Add(loose);
         var candidates = packages.OrderByDescending(item => item.Version)
             .ThenByDescending(item => InstalledPackage.Paths.Equals(item.Path, loadedPath));
@@ -55,6 +56,7 @@ internal static class PackageUpdate
             }
             token.ThrowIfCancellationRequested();
             if (config.DeleteOldPackages) InstalledPackage.RemoveOlder(target, packages, current, warn);
+            onAvailable?.Invoke(current);
             if (mode != UpdateMode.ServerStartup && (loadedVersion is null || loadedVersion.CompareTo(current.Version) < 0))
                 return $"已找到{target.Name} {current.Version}，{activation}";
             return config.NotifyWhenUpToDate ? $"{target.Name}已是最新版本 {current.Version}。" : null;
@@ -82,6 +84,7 @@ internal static class PackageUpdate
                 return null;
             }
             pending.Install(warn);
+            onAvailable?.Invoke(new InstalledPackage(destination, release.Version));
         }
         finally
         {
