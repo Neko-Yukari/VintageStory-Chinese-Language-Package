@@ -1,8 +1,8 @@
 {
   "block-wellpulley-*": "井滑轮",
   "wellpulley-handbook-help-title": "使用方法",
-  "wellpulley-handbook-help-text": "一个井滑轮使用<a href=\"handbooksearch://绳索捆\">绳索</a>和一个<a href=\"handbooksearch://手提木桶\">木桶</a>从下方汲取盐水或淡水。<br>它可以让你快速地从远处下方装满水桶，无需你爬下去。<br><br><strong>搭建方法：</strong>要使用滑轮，首先用绳索右键点击将其缠绕，然后将绳索连接到其他地方，比如另一个滑轮或栅栏。<br>连接好绳索后，用右键点击将木桶放在滑轮上。<br><br><strong>汲水：</strong>现在滑轮已缠绕好木桶，你可以使用控制+右键点击来放下和提起木桶。如果木桶在下落过程中到达最大深度之前遇到水，它会将桶内的内容物替换为淡水或盐水。<br><br>参见：<a href=\"handbook://gamemechanicinfo-wells\">水井</a>",
+  "wellpulley-handbook-help-text": "井滑轮使用<a href=\"handbooksearch://绳索捆\">绳索</a>与<a href=\"handbooksearch://手提木桶\">木桶</a>从下方汲取淡水或盐水。<br>它能让你直接从深处快速装满木桶，无需亲自爬下去。<br><br><strong>搭建方法：</strong>先手持绳索右键点击滑轮绕上绳索，再将绳索另一端系在其他位置（如另一个滑轮或栅栏）。<br>系好绳索后，手持木桶右键点击滑轮将其挂上。<br><br><strong>汲水：</strong>绳索绕好并挂上木桶后，按 Ctrl + 右键即可放下或提起木桶。如果木桶在到达最大深度前接触到水面，就会将桶内物品替换为淡水或盐水。<br><br>参见：<a href=\"handbook://gamemechanicinfo-wells\">水井</a>",
   "wellpulley-raisebucketfirst": "请先提起木桶",
   "wellpulley-waitbucketstop": "请等待木桶停止移动",
-  "wellpulley-finishraising": "请先完成木桶的提起"
+  "wellpulley-finishraising": "请先将木桶完全提起"
 }
