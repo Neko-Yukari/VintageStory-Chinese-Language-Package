@@ -12,6 +12,6 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
     <Reference Include="VintagestoryAPI" HintPath="$(VintageStoryDir)/VintagestoryAPI.dll" />
     <ProjectReference Include="../../src/Updater/Updater.csproj" />
-    <Compile Include="../../src/ServerStartup/ServerUpdates.cs" />
+    <Reference Include="VintagestoryLib" HintPath="$(VintageStoryDir)/VintagestoryLib.dll" />
   </ItemGroup>
 </Project>

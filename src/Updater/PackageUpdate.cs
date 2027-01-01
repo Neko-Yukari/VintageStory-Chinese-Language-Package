@@ -1,22 +1,35 @@
+using System.Collections.Concurrent;
 using System.Text.Json;
 using Vintagestory.API.Config;
 
 namespace VscnLanguagePackUpdater;
 
-internal enum UpdateMode { Client, RunningServer, ServerStartup }
+internal enum UpdateMode { Client, ServerStartup, BeforeAssets }
+
+internal sealed record PendingPackage(string Temporary, string Destination, ManagedMod Target, PackageVersion Version,
+    IReadOnlyList<InstalledPackage> Previous, bool DeleteOld) : IDisposable
+{
+    public void Install(Action<string> warn)
+    {
+        PackageInstaller.Install(Temporary, Destination, Target, Version);
+        if (DeleteOld) InstalledPackage.RemoveOlder(Target, Previous, new InstalledPackage(Destination, Version), warn);
+    }
+
+    public void Dispose() => File.Delete(Temporary);
+}
 
 internal static class PackageUpdate
 {
     internal static async Task<string?> ApplyAsync(GitHubReleaseClient client, GitHubRelease release, UpdaterConfig config,
         IReadOnlyCollection<string> searchPaths, string? loadedPath, PackageVersion? loadedVersion, Action<string> warn, CancellationToken token,
-        UpdateMode mode = UpdateMode.Client, ISet<string>? disabledMods = null)
+        UpdateMode mode = UpdateMode.Client, ISet<string>? disabledMods = null, ConcurrentQueue<PendingPackage>? stagedPackages = null)
     {
         var target = release.Mod;
         var server = mode != UpdateMode.Client;
         var activation = mode switch
         {
             UpdateMode.ServerStartup => "本次启动将加载该版本。",
-            UpdateMode.RunningServer => "下次启动服务器时生效。",
+            UpdateMode.BeforeAssets => "新版代码将在下次启动时加载。",
             _ => "请重启游戏生效。"
         };
         var loadedDirectory = string.IsNullOrEmpty(loadedPath) ? null : Path.GetDirectoryName(loadedPath);
@@ -50,21 +63,30 @@ internal static class PackageUpdate
             return config.NotifyWhenUpToDate ? $"{target.Name}已是最新版本 {loadedVersion}。" : null;
 
         var directory = loadedDirectory ?? Path.GetDirectoryName(candidates.FirstOrDefault()?.Path)
-            ?? (mode == UpdateMode.ServerStartup ? ServerModsDirectory(searchPaths) : GamePaths.DataPathMods);
+            ?? (server ? ServerModsDirectory(searchPaths) : GamePaths.DataPathMods);
         Directory.CreateDirectory(directory);
         var destination = PackageInstaller.ResolvePackagePath(directory, target.FileName(config, release.Version));
         var temporary = destination + "." + Guid.NewGuid().ToString("N") + ".download";
+        var pending = new PendingPackage(temporary, destination, target, release.Version, packages, config.DeleteOldPackages);
+        var staged = false;
         try
         {
             await client.DownloadPackageAsync(release, temporary, token);
             if (server && InstalledPackage.ReadZip(temporary, target) is { ClientOnly: true })
                 return $"{target.Name} {release.Version} 仅支持客户端，服务器已跳过该版本。";
             token.ThrowIfCancellationRequested();
-            PackageInstaller.Install(temporary, destination, target, release.Version);
+            if (stagedPackages is not null)
+            {
+                stagedPackages.Enqueue(pending);
+                staged = true;
+                return null;
+            }
+            pending.Install(warn);
         }
-        finally { File.Delete(temporary); }
-        if (config.DeleteOldPackages)
-            InstalledPackage.RemoveOlder(target, packages, new InstalledPackage(destination, release.Version), warn);
+        finally
+        {
+            if (!staged) pending.Dispose();
+        }
         return $"{target.Name} {release.Version} 已安装，{activation}";
     }
 

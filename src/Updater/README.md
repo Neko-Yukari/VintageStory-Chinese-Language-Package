@@ -2,7 +2,7 @@
 
 `vscnlangpackupdater` 会在游戏客户端启动后从 GitHub Releases 检查并下载最新版中文社区汉化包（`vscnlangpack`）。汉化包也会从同一发布页补装或更新这个更新器。
 
-独立服务器可配置开服前更新，在扫描模组之前装好两个 ZIP，本次开服即可使用新版。只安装任一支持服务端的 ZIP 时，服务器会在开服后后台检查，升级在下次开服时生效。服务器会跳过仅支持客户端的发布包。单人游戏由客户端检查一次。
+独立服务器安装新版汉化包或更新器任意一个 ZIP 后，会在加载模组资源前检查两个包，等待下载、校验和安装完成，再继续开服。两者同时安装时也只检查一次。服务器会跳过已禁用的模组和仅支持客户端的发布包。
 
 两个模组均设置 `side: universal`、`requiredOnClient: false` 和 `requiredOnServer: false`，允许客户端或服务器单独安装。独立服务器加载后将它们标为服务端本地模组，玩家可以使用不同版本的汉化包。
 
@@ -12,7 +12,11 @@
 
 ## 开服前更新
 
-从 GitHub Releases 下载 `VscnServerStartup.dll`，放到服务器程序目录，与 `VintagestoryServer.dll` 同级。两个模组 ZIP 放在原来的模组目录。将下面的环境变量写入开服脚本或服务面板的进程环境，保留原来的启动参数。已经运行的服务器会在下一次正常开服时启用此配置。
+**直接安装 ZIP**。将新版汉化包或更新器放进 `Mods`。独立服务器会在 `StartPre` 阶段完成更新，将新版语言文件交给游戏本次加载。游戏在这个阶段之前已经载入了模组 DLL，代码更新随下次启动生效。从 27.1.3 及以前的版本升级时，首次请手动替换至少一个 ZIP，或使用下面的启动钩子。
+
+单人游戏由内置服务器在 `StartPre` 阶段检查、下载并校验两个包。客户端和内置服务器共用进程，客户端还会扫描一次模组。更新器等这次扫描结束再替换 ZIP，避免重复载入不同版本的同名 DLL。两端都在读取语言文件前切换到新版资源。连接远程服务器时，客户端仍按本地配置独立检查。
+
+**在扫描模组前更新 DLL 和语言文件**。从 GitHub Releases 下载 `VscnServerStartup.dll`，放到独立服务器程序目录，与 `VintagestoryServer.dll` 同级。两个模组 ZIP 放在原来的模组目录。将下面的环境变量写入开服脚本或服务面板的进程环境，保留原来的启动参数。
 
 Windows 批处理文件与服务器程序放在同一目录时，可这样启动。
 
@@ -38,7 +42,9 @@ DOTNET_STARTUP_HOOKS="$PWD/VscnServerStartup.dll" dotnet VintagestoryServer.dll
 
 服务面板中请填写 DLL 的绝对路径。已有其他启动钩子时，将路径追加到原值，Windows 用 `;` 分隔，Linux 用 `:` 分隔。移除 DLL 前先从启动配置中移除该路径。
 
-启动钩子读取服务器实际使用的模组目录，包括 `--dataPath`、`ModPaths` 和 `--addModPath`。缺少的包优先安装到数据目录的 `Mods`。自定义搜索路径排除了该目录时，安装到首个自定义模组目录。更新失败或超时后服务器继续加载本地模组。查看 `Logs/server-main.log` 中的 `[VSCN] 本次启动已加载` 可确认实际版本。完成开服前检查后，两个模组都会跳过后台检查。
+两种方式都读取服务器实际使用的模组目录，包括 `--dataPath`、`ModPaths` 和 `--addModPath`。缺少的包优先安装到数据目录的 `Mods`。自定义搜索路径排除了该目录时，安装到首个自定义模组目录。更新失败或超时后服务器继续加载本地模组。
+
+在 `Logs/server-main.log` 搜索 `[VSCN]`。使用启动钩子时，检查记录出现在 `Will search the following paths for mods` 之前。直接安装 ZIP 时，检查记录出现在 `External Origins in load order` 之前。`[VSCN] 本次启动已加载` 会标明实际加载的包版本或新切换的语言资源版本。
 
 ## 构建
 
@@ -59,7 +65,7 @@ src/Updater/bin/Release/mod/
 
 ## 配置
 
-客户端和独立服务器首次启动时各自在数据目录写入 `ModConfig/vscnlangpackupdater.json`。将 `enabled` 设为 `false` 可关闭本机更新。后台检查默认延迟 3 秒，可通过 `checkDelayMilliseconds` 调整。开服前更新会立即开始，两个包共用 `serverStartupTimeoutSeconds` 指定的网络等待时间，默认 45 秒，可设为 5 到 600 秒。
+客户端和独立服务器首次启动时各自在数据目录写入 `ModConfig/vscnlangpackupdater.json`。将 `enabled` 设为 `false` 可关闭本机更新。`checkDelayMilliseconds` 只用于客户端连接远程服务器后的后台检查，默认延迟 3 秒。独立服务器和单人游戏在启动阶段立即检查，两个包共用 `serverStartupTimeoutSeconds` 指定的网络等待时间，默认 45 秒，可设为 5 到 600 秒。
 
 ```json
 {

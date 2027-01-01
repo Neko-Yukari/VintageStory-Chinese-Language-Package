@@ -246,6 +246,48 @@ public sealed class GitHubUpdaterTests
     }
 
     [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task BeforeAssetsWaitsForBothDownloadsAndKeepsScannedZipsUntilInstallation(bool install)
+    {
+        using var mods = new ModsDirectory();
+        var root = Directory.CreateDirectory(Path.Combine(GamePaths.DataPath, "custom")).FullName;
+        var previous = Path.Combine(root, "renamed.zip");
+        var original = MakePack("1.0.0");
+        File.WriteAllBytes(previous, original);
+        var requests = new System.Collections.Concurrent.ConcurrentBag<Uri>();
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(uri =>
+        {
+            requests.Add(uri);
+            if (uri == UpdaterConstants.LatestReleaseApi) return new HttpResponseMessage { Content = new StringContent(Metadata) };
+            var target = ServerUpdates.Targets.Single(mod => ReleaseFor(mod).DownloadUri == uri);
+            return Bytes(MakePack("26.11.10", target));
+        }));
+
+        using (var startup = new StartupPackages())
+        {
+            startup.Loaded.Add(ManagedMod.LanguagePack.Id, (previous, InstalledPackage.TryRead(previous, ManagedMod.LanguagePack)!.Version));
+            await ServerUpdates.RunAsync(client, Direct, [root], new HashSet<string>(), _ => { }, Assert.Fail, default, startup);
+            Assert.Equal(3, requests.Count);
+            Assert.Equal(original, File.ReadAllBytes(previous));
+            Assert.Equal(2, startup.Packages.Count);
+            Assert.Equal(2, Directory.GetFiles(root, "*.download").Length);
+            Assert.Empty(InstalledPackage.Find(ManagedMod.Updater, [root]));
+            if (install)
+            {
+                while (startup.Packages.TryDequeue(out var package))
+                {
+                    using (package) package.Install(Assert.Fail);
+                    Assert.Equal("26.11.10", Assert.Single(InstalledPackage.Find(package.Target, [root])).Version.ToString());
+                }
+            }
+        }
+        Assert.Equal(!install, File.Exists(previous));
+        Assert.Empty(Directory.GetFiles(root, "*.download"));
+        Assert.Empty(Directory.GetFiles(GamePaths.DataPathMods));
+    }
+
+    [Theory]
     [InlineData("vscnlangpack")]
     [InlineData("vscnlangpack@1.0.0")]
     [InlineData("vscnlangpack@26.11.10")]
@@ -315,8 +357,8 @@ public sealed class GitHubUpdaterTests
         var release = ReleaseFor(target);
         using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => Bytes(MakePack("26.11.10", target))));
         var status = await PackageUpdate.ApplyAsync(client, release, config, [GamePaths.DataPathMods],
-            previous, InstalledPackage.TryRead(previous, target)!.Version, Assert.Fail, default, server ? UpdateMode.RunningServer : UpdateMode.Client);
-        Assert.Contains(server ? "下次启动服务器时生效" : "请重启游戏生效", status);
+            previous, InstalledPackage.TryRead(previous, target)!.Version, Assert.Fail, default, server ? UpdateMode.ServerStartup : UpdateMode.Client);
+        Assert.Contains(server ? "本次启动将加载该版本" : "请重启游戏生效", status);
         Assert.False(File.Exists(previous));
         Assert.True(File.Exists(unrelated));
         Assert.Equal("26.11.10", InstalledPackage.TryRead(Path.Combine(custom, target.Name + "-26.11.10.zip"), target)?.Version.ToString());
@@ -336,7 +378,7 @@ public sealed class GitHubUpdaterTests
         using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => Bytes(payload)));
 
         var status = await PackageUpdate.ApplyAsync(client, ReleaseFor(target), new(), [GamePaths.DataPathMods],
-            previous, InstalledPackage.TryRead(previous, target)!.Version, Assert.Fail, default, UpdateMode.RunningServer);
+            previous, InstalledPackage.TryRead(previous, target)!.Version, Assert.Fail, default, UpdateMode.BeforeAssets);
 
         Assert.Contains("仅支持客户端", status);
         Assert.Equal(previous, Assert.Single(Directory.EnumerateFiles(GamePaths.DataPathMods)));

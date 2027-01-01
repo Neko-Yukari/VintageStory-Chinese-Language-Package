@@ -53,28 +53,7 @@ internal static class ServerStartup
         __state = ___api is ICoreServerAPI api && api.Server.IsDedicated && ReferenceEquals(api.ModLoader, __instance);
         if (!__state) return;
         AppContext.SetSwitch(UpdaterConstants.ServerStartupSwitch, true);
-        void Log(string message) => ___api.Logger.Notification("[VSCN] {0}", message);
-        void Warn(string message) => ___api.Logger.Warning("[VSCN] {0}", message);
-
-        try
-        {
-            var config = UpdaterConfig.Load(___api);
-            if (config is null) return;
-            var disabled = new HashSet<string>(disabledModsByIdAndVersion ?? [], StringComparer.OrdinalIgnoreCase);
-            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(config.ServerStartupTimeoutSeconds));
-            using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(config.HttpTimeoutSeconds), config, warn: Warn);
-            // Wait for both installers (including cancellation and file cleanup) before the loader enumerates any ZIP.
-            Task.Run(() => ServerUpdates.RunAsync(client, config, __instance.ModSearchPaths, disabled, Log, Warn, timeout.Token))
-                .GetAwaiter().GetResult();
-        }
-        catch (OperationCanceledException)
-        {
-            Warn("开服前更新超时，将继续加载本地模组。");
-        }
-        catch (Exception ex)
-        {
-            Warn($"开服前更新失败，将继续加载本地模组：{ex.Message}");
-        }
+        ServerUpdates.Run(___api, __instance, disabledModsByIdAndVersion);
     }
 
     private static void AfterLoad(ModLoader __instance, ICoreAPI ___api, bool __state)
@@ -85,29 +64,7 @@ internal static class ServerStartup
             var mod = __instance.GetMod(target.Id);
             if (mod is null) continue;
             ___api.Logger.Notification("[VSCN] 本次启动已加载{0} {1}。", target.Name, mod.Info.Version);
-            try { SuppressLegacyCheck(mod); }
-            catch (Exception ex) { ___api.Logger.Warning("[VSCN] 无法跳过旧版后台检查：{0}", ex.Message); }
+            ServerUpdates.SuppressLegacyChecks(___api, mod);
         }
-    }
-
-    private static void SuppressLegacyCheck(Mod mod)
-    {
-        // Releases through 27.1.1 predate the switch. Each ZIP has its own copy of this class.
-        foreach (var system in mod.Systems)
-        {
-            var type = system.GetType().BaseType;
-            if (type?.FullName != "VscnLanguagePackUpdater.CompanionUpdateModSystem") continue;
-            if (type.GetMethod("ScheduleUpdates", BindingFlags.NonPublic | BindingFlags.Instance) is null) continue;
-            var start = type.GetMethod(nameof(ModSystem.StartServerSide),
-                BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly);
-            if (start is not null) Patches.Patch(start, new HarmonyMethod(typeof(ServerStartup), nameof(SkipLegacyCheck)));
-        }
-    }
-
-    private static bool SkipLegacyCheck(ModSystem __instance)
-    {
-        // Keep the legacy server-local advertisement even when its scheduler is suppressed.
-        __instance.Mod.Info.Side = EnumAppSide.Server;
-        return false;
     }
 }

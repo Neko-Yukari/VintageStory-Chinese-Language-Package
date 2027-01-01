@@ -8,29 +8,38 @@ namespace VscnLanguagePackUpdater;
 public abstract class CompanionUpdateModSystem : ModSystem
 {
     private readonly ManagedMod companion;
+    private StartupPackages? startup;
     private CancellationTokenSource? stopping;
 
     private protected CompanionUpdateModSystem(ManagedMod companion) => this.companion = companion;
 
-    public override void StartClientSide(ICoreClientAPI api) => ScheduleBackgroundUpdates(api, companion);
+    public override double ExecuteOrder() => -11000;
 
-    public override void StartServerSide(ICoreServerAPI api)
+    public override void StartPre(ICoreAPI api)
     {
-        if (!api.Server.IsDedicated) return;
+        if (api is ICoreClientAPI { IsSinglePlayer: true } client)
+        {
+            StartupPackages.FinishSinglePlayer(client);
+            return;
+        }
+        if (api is not ICoreServerAPI server) return;
 
-        // VS disables mismatched client versions of advertised universal mods, even when optional.
-        Mod.Info.Side = EnumAppSide.Server;
+        if (server.Server.IsDedicated)
+        {
+            // VS disables mismatched client versions of advertised universal mods, even when optional.
+            Mod.Info!.Side = EnumAppSide.Server;
+            if (AppContext.TryGetSwitch(UpdaterConstants.ServerStartupSwitch, out var handled) && handled) return;
+        }
 
-        if (AppContext.TryGetSwitch(UpdaterConstants.ServerStartupSwitch, out var handled) && handled) return;
-
-        // Both ZIPs include this system. Let the standalone updater handle both packages when present.
-        if (companion == ManagedMod.Updater && api.ModLoader.IsModEnabled(ManagedMod.Updater.Id)) return;
-        ScheduleBackgroundUpdates(api, ManagedMod.LanguagePack, ManagedMod.Updater);
+        // Both ZIPs contain this class, in separate assemblies. The API cache is shared per world.
+        if (!api.ObjectCache.TryAdd(UpdaterConstants.ServerStartupSwitch, true)) return;
+        startup = new StartupPackages();
+        startup.Prepare(server);
     }
 
-    private void ScheduleBackgroundUpdates(ICoreAPI api, params ManagedMod[] targets)
+    public override void StartClientSide(ICoreClientAPI api)
     {
-        var server = api.Side == EnumAppSide.Server;
+        if (api.IsSinglePlayer && StartupPackages.ShowSinglePlayerResults(api)) return;
         var config = UpdaterConfig.Load(api);
         if (config is not { Enabled: true }) return;
 
@@ -42,14 +51,10 @@ public abstract class CompanionUpdateModSystem : ModSystem
             if (token.IsCancellationRequested) return;
             var roots = api.ModLoader.Mods.Select(mod => Path.GetDirectoryName(mod.SourcePath))
                 .OfType<string>().Append(GamePaths.BinariesMods).Append(GamePaths.DataPathMods).Distinct(InstalledPackage.Paths).ToArray();
-            foreach (var target in targets)
-            {
-                var loaded = api.ModLoader.GetMod(target.Id);
-                var loadedSource = loaded?.SourcePath;
-                PackageVersion.TryParse(loaded?.Info?.Version, out var loadedVersion);
-                if (server) logger.Notification("[VSCN] 检查{0}更新，当前版本：{1}。", target.Name, loaded?.Info?.Version ?? "未加载");
-                _ = Task.Run(() => CheckAsync(target, roots, loadedSource, loadedVersion), token);
-            }
+            var loaded = api.ModLoader.GetMod(companion.Id);
+            var loadedSource = loaded?.SourcePath;
+            PackageVersion.TryParse(loaded?.Info?.Version, out var loadedVersion);
+            _ = Task.Run(() => CheckAsync(companion, roots, loadedSource, loadedVersion), token);
         }, config.CheckDelayMilliseconds, permittedWhilePaused: true);
 
         async Task CheckAsync(ManagedMod target, string[] roots, string? loadedSource, PackageVersion? loadedVersion)
@@ -59,8 +64,7 @@ public abstract class CompanionUpdateModSystem : ModSystem
             {
                 using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(config.HttpTimeoutSeconds), config, warn: Log);
                 var release = await client.GetLatestReleaseAsync(target, token);
-                var mode = server ? UpdateMode.RunningServer : UpdateMode.Client;
-                var status = await PackageUpdate.ApplyAsync(client, release, config, roots, loadedSource, loadedVersion, Log, token, mode);
+                var status = await PackageUpdate.ApplyAsync(client, release, config, roots, loadedSource, loadedVersion, Log, token);
                 if (status is not null)
                 {
                     logger.Notification("[VSCN] {0}", status);
@@ -77,10 +81,10 @@ public abstract class CompanionUpdateModSystem : ModSystem
 
             void Notify(string message)
             {
-                if (api is not ICoreClientAPI client || token.IsCancellationRequested || client.IsShuttingDown) return;
-                client.Event.EnqueueMainThreadTask(() =>
+                if (token.IsCancellationRequested || api.IsShuttingDown) return;
+                api.Event.EnqueueMainThreadTask(() =>
                 {
-                    if (!token.IsCancellationRequested && !client.IsShuttingDown) client.ShowChatMessage("[VSCN] " + message);
+                    if (!token.IsCancellationRequested && !api.IsShuttingDown) api.ShowChatMessage("[VSCN] " + message);
                 }, "vscn-update-" + target.Id);
             }
         }
@@ -88,6 +92,7 @@ public abstract class CompanionUpdateModSystem : ModSystem
 
     public override void Dispose()
     {
+        startup?.Dispose();
         stopping?.Cancel();
         stopping?.Dispose();
         base.Dispose();

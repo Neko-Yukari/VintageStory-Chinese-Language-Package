@@ -38,11 +38,13 @@
 
 默认通过九个 GitHub 加速地址依次尝试更新，最后回退到 GitHub 直连。可在 `ModConfig/vscnlangpackupdater.json` 的 `githubUrlTemplates` 中调整顺序。完整配置见[更新器说明](src/Updater/README.md)。
 
-### 独立服务器
+### 开服前更新
 
-要让新版在**本次开服直接生效**，从 GitHub Releases 下载 `VscnServerStartup.dll`，放在 `VintagestoryServer.dll` 旁，并在开服脚本中为服务器进程设置 `DOTNET_STARTUP_HOOKS`。服务器会先检查、校验和安装汉化包与更新器，再扫描模组。已有的两个 ZIP 可继续放在原目录。配置示例见[开服前更新](src/Updater/README.md#开服前更新)。
+独立服务器把新版汉化包或更新器 ZIP 放进 `Mods` 即可。服务器在加载模组资源前检查、校验并安装两个包，本次开服就会使用新版语言文件。此时游戏已经载入的 DLL 会在下次启动时换新。单人游戏也在进入世界前检查一次，等客户端完成模组扫描再替换 ZIP。
 
-在 `Logs/server-main.log` 中搜索 `[VSCN] 本次启动已加载` 可核对实际版本。只安装 ZIP 时，服务器在开服后后台检查，新包在下次启动时生效。将服务器数据目录 `ModConfig/vscnlangpackupdater.json` 中的 `enabled` 设为 `false` 可关闭更新。
+要让**新版 DLL 也在本次开服生效**，请在启动脚本中配置 `VscnServerStartup.dll`。它会在扫描模组前完成更新。安装步骤见[开服前更新](src/Updater/README.md#开服前更新)。
+
+在 `Logs/server-main.log` 中搜索 `[VSCN]` 可核对更新时机和加载结果。将服务器数据目录 `ModConfig/vscnlangpackupdater.json` 中的 `enabled` 设为 `false` 可关闭更新。
 
 客户端和服务器各自管理本地安装。玩家可以带着汉化包加入未安装它的服务器，也可以用原版客户端加入已安装汉化包的服务器。玩家界面的汉化由本地客户端提供。
 
