@@ -24,7 +24,7 @@
   "cookedmetalpottemplate": "装有熟食的{0}锅",
   "metalcrocktemplate": "{0}罐",
   "metalpots:block-handbooktitle-metalcrock": "用法",
-  "metalpots:block-handbooktext-metalcrock": "<a href=\"handbooksearch://metal can\">金属罐</a>最多可容纳 8 份食物。将其放在地上后，手持另一个容器点击即可取出或加入食物。此外，放在地上的金属罐可用<a href=\"handbook://item-solderingiron\">烙铁</a>点击来密封。金属罐放在架子上或位于库存管理界面中时，也可以进行上述两种操作。",
+  "metalpots:block-handbooktext-metalcrock": "<a href=\"handbooksearch://金属罐\">金属罐</a>最多可容纳 8 份食物。将其放在地上后，手持另一个容器点击即可取出或加入食物。此外，放在地上的金属罐可用<a href=\"handbook://item-solderingiron\">烙铁</a>点击来密封。金属罐放在架子上或位于库存管理界面中时，也可以进行上述两种操作。",
 
   "metal-copper": "铜",
   "metal-brass": "黄铜",
