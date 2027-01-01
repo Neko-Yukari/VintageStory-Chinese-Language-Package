@@ -1,5 +1,5 @@
 {
-  "slowtox:Config.Setting.Enabled": "启用慢毒醉酒行为",
+  "slowtox:Config.Setting.Enabled": "启用缓慢醉酒效果",
   "slowtox:Config.Setting.CommandsAllowed": "允许使用 /tox 命令",
   "slowtox:Config.Setting.IntoxicationSpeed": "醉酒物质处理的总速率",
   "slowtox:Config.Setting.IntakeRate": "醉酒积累的速度（此值已仔细调整，建议调整 IntoxicationSpeed）",

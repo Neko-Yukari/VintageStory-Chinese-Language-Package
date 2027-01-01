@@ -4,5 +4,5 @@
   "wellpulley-handbook-help-text": "井滑轮配上<a href=\"handbooksearch://绳索捆\">绳索捆</a>和<a href=\"handbooksearch://手提木桶\">手提木桶</a>，就能从下方汲取淡水或盐水。<br>即使水面很深，也能站在井口迅速打满一桶水。<br><br><strong>安装：</strong>手持绳索右键点击滑轮，把绳索绕上去，再把另一端固定在别处，例如另一个滑轮或栅栏上。<br>绳索接好后，拿起手提木桶，右键点击滑轮，挂上木桶。<br><br><strong>汲水：</strong>按住 Ctrl 并右键点击滑轮，即可放下或提起木桶。只要木桶在降到最低点之前碰到水，桶里原有的东西就会被当地的淡水或盐水替换。<br><br>另见<a href=\"handbooksearch://水井\">水井</a>。",
   "wellpulley-raisebucketfirst": "请先提起木桶",
   "wellpulley-waitbucketstop": "请等待木桶停止移动",
-  "wellpulley-finishraising": "请先完成木桶的提起"
+  "wellpulley-finishraising": "请先将木桶完全提起"
 }
