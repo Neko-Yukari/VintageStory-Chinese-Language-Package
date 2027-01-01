@@ -73,7 +73,7 @@ internal static class ServerStartup
         {
             var mod = __instance.GetMod(target.Id);
             if (mod is null) continue;
-            ___api.Logger.Notification("[VSCN] 本次启动已加载{0} {1}。", target.Name, mod.Info.Version);
+            ___api.Logger.Notification("[VSCN] 本次启动已加载{0} {1}。", target.Name, mod.Info?.Version ?? "（版本未知）");
             ServerUpdates.SuppressLegacyChecks(___api, mod);
         }
     }
