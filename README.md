@@ -42,7 +42,7 @@
 
 独立服务器把新版汉化包或更新器 ZIP 放进 `Mods` 即可。服务器在加载模组资源前检查、校验并安装两个包，本次开服就会使用新版语言文件。此时游戏已经载入的 DLL 会在下次启动时换新。单人游戏也在进入世界前检查一次，等客户端完成模组扫描再替换 ZIP。
 
-要让**新版 DLL 也在本次开服生效**，请在启动脚本中配置 `VscnServerStartup.dll`。它会在扫描模组前完成更新。安装步骤见[开服前更新](src/Updater/README.md#开服前更新)。
+要在**扫描模组前更新 DLL 和语言文件**，请在独立服务器的开服脚本或单人游戏的启动环境中配置 `VscnServerStartup.dll`。安装步骤见[开服前更新](src/Updater/README.md#开服前更新)。
 
 在 `Logs/server-main.log` 中搜索 `[VSCN]` 可核对更新时机和加载结果。将服务器数据目录 `ModConfig/vscnlangpackupdater.json` 中的 `enabled` 设为 `false` 可关闭更新。
 

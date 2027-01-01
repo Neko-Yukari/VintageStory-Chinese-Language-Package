@@ -16,7 +16,7 @@
 
 单人游戏由内置服务器在 `StartPre` 阶段检查、下载并校验两个包。客户端和内置服务器共用进程，客户端还会扫描一次模组。更新器等这次扫描结束再替换 ZIP，避免重复载入不同版本的同名 DLL。两端都在读取语言文件前切换到新版资源。连接远程服务器时，客户端仍按本地配置独立检查。
 
-**在扫描模组前更新 DLL 和语言文件**。从 GitHub Releases 下载 `VscnServerStartup.dll`，放到独立服务器程序目录，与 `VintagestoryServer.dll` 同级。两个模组 ZIP 放在原来的模组目录。将下面的环境变量写入开服脚本或服务面板的进程环境，保留原来的启动参数。
+**在扫描模组前更新 DLL 和语言文件**。从 GitHub Releases 下载 `VscnServerStartup.dll`，放到独立服务器或游戏程序目录。两个模组 ZIP 放在原来的模组目录。将下面的环境变量写入开服脚本或服务面板的进程环境，保留原来的启动参数。
 
 Windows 批处理文件与服务器程序放在同一目录时，可这样启动。
 
@@ -33,6 +33,8 @@ set "DOTNET_STARTUP_HOOKS=%~dp0VscnServerStartup.dll"
 $env:DOTNET_STARTUP_HOOKS = (Resolve-Path .\VscnServerStartup.dll).Path
 .\VintagestoryServer.exe
 ```
+
+单人游戏也可以使用同一个钩子。启动客户端前设置 `DOTNET_STARTUP_HOOKS`，然后运行 `Vintagestory.exe`。使用启动器时，在对应实例的环境变量中填入钩子的绝对路径。每次打开本地世界时，内置服务器会先完成更新，再扫描模组。已在当前进程中载入过的 DLL 需要重启游戏才能换新。连接远程服务器时仍由客户端自行检查。
 
 Linux 在服务器程序目录中运行以下命令。
 

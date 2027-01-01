@@ -6,12 +6,12 @@ using Vintagestory.API.Server;
 using Vintagestory.Common;
 using VscnLanguagePackUpdater;
 
-// .NET looks up this exact type and method before the server enters Main.
+// .NET looks up this exact type and method before the game enters Main.
 public static class StartupHook
 {
     public static void Initialize()
     {
-        if (Assembly.GetEntryAssembly()?.GetName().Name != "VintagestoryServer") return;
+        if (Assembly.GetEntryAssembly()?.GetName().Name is not ("VintagestoryServer" or "Vintagestory")) return;
         // The game's resolver for Lib/ (including Harmony and MonoMod) is registered later, in Main.
         AssemblyLoadContext.Default.Resolving += ResolveLibrary;
         try
@@ -50,10 +50,20 @@ internal static class ServerStartup
     private static void BeforeLoad(ModLoader __instance, ICoreAPI ___api, IEnumerable<string>? disabledModsByIdAndVersion,
         out bool __state)
     {
-        __state = ___api is ICoreServerAPI api && api.Server.IsDedicated && ReferenceEquals(api.ModLoader, __instance);
-        if (!__state) return;
-        AppContext.SetSwitch(UpdaterConstants.ServerStartupSwitch, true);
-        ServerUpdates.Run(___api, __instance, disabledModsByIdAndVersion);
+        __state = false;
+        if (___api is not ICoreServerAPI api || !ReferenceEquals(api.ModLoader, __instance)) return;
+        if (api.Server.IsDedicated)
+        {
+            AppContext.SetSwitch(UpdaterConstants.ServerStartupSwitch, true);
+        }
+        else
+        {
+            // A single client process can open several worlds. Mark only this server and its next client scan.
+            if (!api.ObjectCache.TryAdd(UpdaterConstants.ServerStartupSwitch, true)) return;
+            StartupPackages.MarkSinglePlayerChecked();
+        }
+        __state = true;
+        ServerUpdates.Run(api, __instance, disabledModsByIdAndVersion);
     }
 
     private static void AfterLoad(ModLoader __instance, ICoreAPI ___api, bool __state)

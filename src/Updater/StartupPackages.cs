@@ -63,6 +63,10 @@ internal sealed class StartupPackages : IDisposable
         }
     }
 
+    // Share the same callback contract with ZIPs that already handle single-player StartPre.
+    internal static void MarkSinglePlayerChecked() => AppContext.SetData(SinglePlayerKey,
+        (Action<ICoreClientAPI>)(api => api.ObjectCache[UpdaterConstants.ServerStartupSwitch] = new ConcurrentQueue<string>()));
+
     internal static void FinishSinglePlayer(ICoreClientAPI api)
     {
         if (AppContext.GetData(SinglePlayerKey) is not Action<ICoreClientAPI> install) return;
