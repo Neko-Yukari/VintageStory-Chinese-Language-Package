@@ -165,7 +165,7 @@
     "game:handbook-mealingredient-butter": "黄油",
 
     "creamguide-title": "制作机制：撇取奶油",
-    "creamguide-text": "<strong>撇取奶油</strong><br>首先，你需要一些新鲜牛奶。任何10升的倍数都可以。<br>牛奶静置后会自然分离；所以将牛奶封入桶中，让它静置不动，同时准备下一步。<br><br>制作一个<a href=\"handbook://block-dairyplus:creamscoop\">奶油勺</a>，一旦牛奶脂肪浮到顶部，你就可以从桶中的<a href=\"handbook://item-dairyplus:separatingmilk\">分层牛奶</a>中撇取奶油。做法是：手持奶油勺蹲下，与桶互动。<br>请耐心，这一步需要细致操作并花费一些时间，否则你只会把牛奶重新混合在一起。<br><br>用勺子撇满<a href=\"handbook://item-dairyplus:cream\">奶油</a>后，桶里会剩下一些<a href=\"handbook://item-dairyplus:skimmilk\">脱脂牛奶</a>。虽然营养略低，且不能再制成切达奶酪，但这种牛奶仍可用于所有其他需要添加乳制品的场合。<br><br>模组：DairyPlus",
+    "creamguide-text": "<strong>撇取奶油</strong><br>首先，你需要一些新鲜牛奶。任何 10 升的倍数都可以。<br>牛奶静置后会自然分离；所以将牛奶封入桶中，让它静置不动，同时准备下一步。<br><br>制作一个<a href=\"handbook://block-dairyplus:creamscoop\">奶油勺</a>，一旦牛奶脂肪浮到顶部，你就可以从桶中的<a href=\"handbook://item-dairyplus:separatingmilk\">分层牛奶</a>中撇取奶油。做法是：手持奶油勺蹲下，与桶互动。<br>请耐心，这一步需要细致操作并花费一些时间，否则你只会把牛奶重新混合在一起。<br><br>用勺子撇满<a href=\"handbook://item-dairyplus:cream\">奶油</a>后，桶里会剩下一些<a href=\"handbook://item-dairyplus:skimmilk\">脱脂牛奶</a>。虽然营养略低，且不能再制成切达奶酪，但这种牛奶仍可用于所有其他需要添加乳制品的场合。<br><br>模组：DairyPlus",
 
     "butterguide-title": "制作机制：搅制黄油",
     "butterguide-text": "<strong>搅制黄油</strong><br><a href=\"handbook://item-dairyplus:cream\">奶油</a>本身有多种烹饪用途，但将其搅打成<a href=\"handbook://item-dairyplus:butter-unsalted\">黄油</a>将为你带来全新的烹饪选择。<br><br>虽然需要一些力气，但<a href=\"handbook://block-dairyplus:plungerchurn\">黄油搅乳器</a>可以帮你完成。点击搅乳器的底部会打开一个界面，顶部槽位放奶油，<br>底部槽位收集新鲜制作的黄油。倒入奶油，与手柄互动，然后看着奶油在你眼前变成黄油。<br><br>模组：DairyPlus",
