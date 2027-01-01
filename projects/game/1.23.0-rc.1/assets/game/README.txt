@@ -2,4 +2,4 @@
 [Hansan](https://vintagestory.top/u/hansan)
 law
 Aimli
-NekoYukari
+[NekoYukari](https://vintagestory.top/u/neko-yukari)
