@@ -700,7 +700,7 @@
   "ecosystemflora:config-field-SeasonalStressEnabled": "季节性压力死亡",
   "ecosystemflora:config-field-SeasonalStressEnabled-desc": "开：陆生植物会进行季节性压力死亡判定。关：无额外季节性死亡。",
   "ecosystemflora:config-field-SoilSuccessionSkipWhenBuiltAbove": "建筑下跳过土壤",
-  "ecosystemflora:config-field-SoilSuccessionSkipWhenBuiltAbove-desc": "开：地面上方列中有半砖/建筑时跳过土壤替换。关：总是运行演替。",
+  "ecosystemflora:config-field-SoilSuccessionSkipWhenBuiltAbove-desc": "开启后，若地面正上方有台阶或建筑，土壤演替时会跳过这块土壤。关闭后，土壤照常演替。",
   "ecosystemflora:config-field-SoilSuccessionStrength": "土壤演替强度",
   "ecosystemflora:config-field-SoilSuccessionStrength-desc": "越高：扩散/死亡造成的土壤等级变化更强。越低：演替更细微。1.0 = 默认。",
   "ecosystemflora:config-field-SpacingVerticalSearch": "间距垂直搜索",
