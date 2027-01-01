@@ -361,7 +361,7 @@
   "setting-pysicslib": "physicslib - 启用 physicslib 补丁",
   "pysicslibcomment": "启用 physicslib 补丁，以便站在船上。",
   "game:gamemechanic-shipwrightbuilding-title": "船匠：建造船只",
-  "game:gamemechanic-shipwrightbuilding-text": "<strong>船匠建造</strong><br /><br />建造任何船只都始于一个<a href=\"handbooksearch://建造\">建造工地</a>。这些建造物品在手册中列出了各自船只所需的所有资源。制作完成后，在快捷栏中选择它，世界中会出现一个示意图。你可以使用 <hk>toolmodeselect</hk> 键更改示意图的朝向。将其放置在平坦区域（确保蓝色高亮的示意图条位于水中）。<br /><br />之后，如果你开启了方块交互帮助（用 <hk>blockinteractionhelp</hk> 切换），看向建造中的船只将显示下一个所需的材料。<br /><br /> 任何使用亚麻帆的船只都可以用<a href=\"handbooksearch://船帆改色\">船帆改色物品</a>重新着色。<br /><br /> 只有最小的船只可以再次捡起，其他船只只能拆解。<br />拆解：你可以用<a href=\"handbooksearch://锯\">锯子</a>右键点击任何船只来拆解，以取回一部分材料。你需要按住鼠标按钮一段时间，才能完成。",
+  "game:gamemechanic-shipwrightbuilding-text": "<strong>建造船只</strong><br /><br />造船要先准备<a href=\"handbooksearch://建造\">建造工地</a>。手册中各船型的建造条目列出了所需的全部材料。制作好后，在快捷栏中选中它，即可看到放置预览。按 <hk>toolmodeselect</hk> 可以调整朝向。选一块平地放置，确保预览中高亮的蓝色条带落在水中。<br /><br />按 <hk>blockinteractionhelp</hk> 开启方块交互提示后，对准建造中的船只就能看到下一步需要的材料。<br /><br />装有亚麻帆的船只都可以用<a href=\"handbooksearch://船帆改色\">船帆改色物品</a>重新着色。<br /><br />只有最小的船才能直接捡起，其他船都要拆解。<br />拆解时，手持<a href=\"handbooksearch://锯\">锯</a>对准船只，按住右键片刻即可拆解，收回部分材料。",
   "game:handbooktitle-catboat": "建造花费：",
   "game:handbooktext-catboat": "8 柴火<br>12 原木<br>73 支撑梁<br>104 木板<br>30 绳索<br>32 亚麻",
   "game:handbooktitle-drakkar": "建造花费：",
